@@ -1,6 +1,10 @@
 ここにメモを残せる
 このリポジトリに入っているアプリは
 
+pdf.html
+https://baruziro-works.github.io/TCCC_works-Open/pdf.html
+
+
 cs読み聞かせ.html
 https://baruziro-works.github.io/TCCC_works-Open/cs読み聞かせ.html
 
