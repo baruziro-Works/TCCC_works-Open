@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1年間 聖書通読表（364日）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --surface-sub: #F4F3EF;
+    --border: #E5E4DF;
+    --border-strong: #CFCDC4;
+    --text: #1C1B18;
+    --muted: #65625A;
+    --nt: #2C4B6E;
+    --nt-soft: rgba(44, 75, 110, 0.1);
+    --ot: #3D6B52;
+    --ot-soft: rgba(61, 107, 82, 0.1);
+    --warn: #9A6213;
+    --warn-soft: rgba(194, 132, 38, 0.12);
+    --teal: #1E6B7B;
+    --teal-soft: #EAF4F6;
+    --teal-border: #9AC6CE;
+    --danger: #B43B32;
+  }
+  html.dark {
+    --bg: #131416;
+    --surface: #1C1E22;
+    --surface-sub: #24272E;
+    --border: #2B2E36;
+    --border-strong: #3E424D;
+    --text: #ECEAE4;
+    --muted: #9D9A91;
+    --nt: #7DA7D6;
+    --nt-soft: rgba(73, 115, 162, 0.2);
+    --ot: #81B89A;
+    --ot-soft: rgba(82, 138, 107, 0.2);
+    --warn: #E5B05C;
+    --warn-soft: rgba(229, 176, 92, 0.16);
+    --teal: #6CC2D4;
+    --teal-soft: #17262B;
+    --teal-border: #2F5B66;
+    --danger: #EE857D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    height: 56px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1040px; height: 100%; margin: 0 auto; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-size: 17px; font-weight: 700; white-space: nowrap; background: none; border: none; padding: 0; }
+  nav { display: flex; align-items: center; gap: 18px; }
+  .nav-btn {
+    background: none; border: none; padding: 6px 2px; font-size: 14px; font-weight: 500;
+    color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  .nav-btn.active { color: var(--text); border-bottom-color: var(--nt); }
+  .theme-btn {
+    min-height: 34px; padding: 4px 12px; font-size: 12px; font-weight: 500;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px;
+    white-space: nowrap;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+  .hero {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;
+    padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+  }
+  .meta { font-size: 12px; color: var(--muted); }
+  h1 { margin: 6px 0 0; font-size: 28px; line-height: 1.25; }
+  h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(96px, 130px)); gap: 18px; }
+  .stat-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+  .bar { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; }
+  .bar > span { display: block; height: 100%; transition: width .2s; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); width: 100%; }
+    nav { gap: 12px; }
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card.warn-border { border-color: var(--warn); }
+  .card.teal-card { background: var(--teal-soft); border-color: var(--teal-border); }
+  .overlap-box {
+    background: rgba(30, 107, 123, 0.08); border: 1px solid var(--teal-border);
+    color: var(--teal); padding: 8px 10px; border-radius: 8px; font-size: 12px; line-height: 1.5;
+  }
+  .chap-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px;
+  }
+  .extra-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    margin-bottom: 26px;
+  }
+  .extra-form { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+  .extra-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+  .extra-list { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--border); }
+  .extra-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .extra-list li:last-child { border-bottom: none; }
+  .cell-teal { background: var(--teal-soft); border: 1px solid var(--teal-border); border-radius: 8px; padding: 5px 8px; }
+  select { padding: 7px 10px; font-size: 13px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .step-btns { display: flex; gap: 4px; }
+  .icon-btn {
+    min-width: 34px; min-height: 34px; border-radius: 6px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-size: 15px;
+  }
+  .icon-btn:hover { background: var(--surface-sub); color: var(--text); }
+  .icon-btn:disabled { opacity: .3; cursor: not-allowed; }
+  .passage-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .passage-title { margin: 4px 0 0; font-size: 23px; line-height: 1.3; font-weight: 700; word-break: break-word; }
+  .passage-title.done { text-decoration: line-through; color: var(--muted); }
+  .audio-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    min-height: 34px; padding: 4px 11px; font-size: 12px; font-weight: 500;
+    border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg);
+  }
+  .audio-link:hover { border-color: var(--nt); color: var(--nt); }
+  .check-big {
+    width: 48px; height: 48px; flex-shrink: 0; border-radius: 10px;
+    border: 2px solid var(--border-strong); background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; color: transparent;
+  }
+  .check-big.nt.done { background: var(--nt); border-color: var(--nt); color: #fff; }
+  .check-big.ot.done { background: var(--ot); border-color: var(--ot); color: #fff; }
+  .check-big.partial { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-size: 11px; }
+  .check-big.teal { border-color: var(--teal); color: var(--teal); background: rgba(30, 107, 123, 0.08); }
+  .picker {
+    padding: 12px; border-radius: 8px; background: var(--surface-sub); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 10px; font-size: 12px;
+  }
+  .picker-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .chip {
+    min-height: 34px; padding: 4px 10px; font-size: 12px; border-radius: 8px;
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+  }
+  .chip.nt.on { background: var(--nt-soft); border-color: var(--nt); color: var(--nt); font-weight: 600; }
+  .chip.ot.on { background: var(--ot-soft); border-color: var(--ot); color: var(--ot); font-weight: 600; }
+  .note-box { background: var(--surface-sub); padding: 8px 10px; border-radius: 8px; font-size: 12px; color: var(--muted); }
+  textarea, input[type="text"], input[type="date"], input[type="number"] {
+    padding: 7px 10px; font-size: 13px; border-radius: 8px;
+    border: 1px solid var(--border-strong); background: var(--bg);
+  }
+  textarea, input[type="text"] { width: 100%; }
+  .card-foot {
+    padding-top: 10px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px;
+  }
+  .link-btn { background: none; border: none; padding: 4px 0; color: var(--muted); font-size: 12px; }
+  .link-btn:hover { color: var(--text); text-decoration: underline; }
+  .btn {
+    min-height: 36px; padding: 6px 13px; font-size: 12px; font-weight: 500;
+    border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface);
+  }
+  .btn.primary { background: var(--nt); border-color: var(--nt); color: #fff; }
+  .btn.danger { color: var(--danger); border-color: var(--danger); background: transparent; }
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; background: var(--surface-sub); border-radius: 8px; overflow-x: auto; max-width: 100%; }
+  .seg button {
+    min-height: 32px; padding: 4px 10px; font-size: 12px; border: none; border-radius: 6px;
+    background: transparent; color: var(--muted); white-space: nowrap;
+  }
+  .seg button.active { background: var(--surface); color: var(--text); font-weight: 600; }
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .row {
+    display: grid; grid-template-columns: 96px 1fr 1fr 56px; gap: 12px; align-items: start;
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+  }
+  .row:last-child { border-bottom: none; }
+  .row.head { background: var(--surface-sub); font-size: 12px; color: var(--muted); font-weight: 600; }
+  .row.today { background: var(--nt-soft); }
+  @media (max-width: 700px) {
+    .row.head { display: none; }
+    .row { grid-template-columns: 1fr; gap: 8px; }
+  }
+  .cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .chk-sm {
+    width: 28px; height: 28px; flex-shrink: 0; border-radius: 6px;
+    border: 1.5px solid var(--border-strong); background: transparent;
+    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: transparent;
+  }
+  .chk-sm.nt.done { background: var(--nt); border-color: var(--nt); color: #fff; }
+  .chk-sm.ot.done { background: var(--ot); border-color: var(--ot); color: #fff; }
+  .chk-sm.partial { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-size: 10px; }
+  .cell-txt { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cell-txt.done { text-decoration: line-through; color: var(--muted); }
+  .section { margin-bottom: 26px; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 8px;
+    font-size: 12px; display: flex; align-items: center; gap: 12px; z-index: 50;
+  }
+  .toast button { background: none; border: none; color: inherit; text-decoration: underline; font-size: 12px; }
+  .setting-block { padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .storage-warn {
+    max-width: 1080px; margin: 14px auto 0; padding: 10px 14px;
+    border-radius: 10px; border: 1px solid var(--warn); background: var(--warn-soft);
+    color: var(--warn); font-size: 12px; display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: center; justify-content: space-between; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <button type="button" class="brand serif" id="brandBtn">1年間 聖書通読表（364日）</button>
+    <nav>
+      <button type="button" class="nav-btn active" data-tab="today">今日</button>
+      <button type="button" class="nav-btn" data-tab="plan">通読表</button>
+      <button type="button" class="nav-btn" data-tab="settings">設定</button>
+    </nav>
+    <button type="button" class="theme-btn" id="themeBtn">暗</button>
+  </div>
+</header>
+<div id="storageWarnRoot"></div>
+<main id="app"></main>
+<div id="toastRoot"></div>
+<script id="initial-data" type="application/json">{"plan":[{"day":1,"nt":"マタイ1:1-25","ot":"創世記1-3"},{"day":2,"nt":"マタイ2:1-23","ot":"創世記4-5"},{"day":3,"nt":"マタイ3:1-17","ot":"創世記6-9"},{"day":4,"nt":"マタイ4:1-25","ot":"創世記10-12"},{"day":5,"nt":"マタイ5:1-20","ot":"創世記13-15"},{"day":6,"nt":"マタイ5:21-48","ot":"創世記16-18"},{"day":7,"nt":"マタイ6:1-18","ot":"創世記19-20"},{"day":8,"nt":"マタイ6:19-7:12","ot":"創世記21-23"},{"day":9,"nt":"マタイ7:13-29","ot":"創世記24"},{"day":10,"nt":"マタイ8:1-22","ot":"創世記25-26"},{"day":11,"nt":"マタイ8:23-9:17","ot":"創世記27"},{"day":12,"nt":"マタイ9:18-38","ot":"創世記28-29"},{"day":13,"nt":"マタイ10:1-23","ot":"創世記30"},{"day":14,"nt":"マタイ10:24-11:1","ot":"創世記31-33"},{"day":15,"nt":"マタイ11:2-30","ot":"創世記34-35"},{"day":16,"nt":"マタイ12:1-21","ot":"創世記36-37"},{"day":17,"nt":"マタイ12:22-50","ot":"創世記38-40"},{"day":18,"nt":"マタイ13:1-23","ot":"創世記41"},{"day":19,"nt":"マタイ13:24-43","ot":"創世記42-43"},{"day":20,"nt":"マタイ13:44-14:12","ot":"創世記44-45"},{"day":21,"nt":"マタイ14:13-36","ot":"創世記46-47"},{"day":22,"nt":"マタイ15:1-28","ot":"創世記48-50"},{"day":23,"nt":"マタイ15:29-16:12","ot":"出エジプト1-2"},{"day":24,"nt":"マタイ16:13-28","ot":"出エジプト3-4"},{"day":25,"nt":"マタイ17:1-23","ot":"出エジプト5-7"},{"day":26,"nt":"マタイ17:24-18:14","ot":"出エジプト8-9"},{"day":27,"nt":"マタイ18:15-35","ot":"出エジプト10-11"},{"day":28,"nt":"マタイ19:1-30","ot":"出エジプト12-13"},{"day":29,"nt":"マタイ20:1-19","ot":"出エジプト14-15"},{"day":30,"nt":"マタイ20:20-21:11","ot":"出エジプト16-18"},{"day":31,"nt":"マタイ21:12-27","ot":"出エジプト19-20"},{"day":32,"nt":"マタイ21:28-46","ot":"出エジプト21-23"},{"day":33,"nt":"マタイ22:1-22","ot":"出エジプト24-25"},{"day":34,"nt":"マタイ22:23-23:12","ot":"出エジプト26-27"},{"day":35,"nt":"マタイ23:13-39","ot":"出エジプト28-29"},{"day":36,"nt":"マタイ24:1-28","ot":"出エジプト30-32"},{"day":37,"nt":"マタイ24:29-51","ot":"出エジプト33-34"},{"day":38,"nt":"マタイ25:1-30","ot":"出エジプト35-36"},{"day":39,"nt":"マタイ25:31-46","ot":"出エジプト37-38"},{"day":40,"nt":"マタイ26:1-25","ot":"出エジプト39-40"},{"day":41,"nt":"マタイ26:26-46","ot":"レビ1-3"},{"day":42,"nt":"マタイ26:47-68","ot":"レビ4-5"},{"day":43,"nt":"マタイ26:69-27:14","ot":"レビ6-7"},{"day":44,"nt":"マタイ27:15-44","ot":"レビ8-10"},{"day":45,"nt":"マタイ27:45-66","ot":"レビ11-12"},{"day":46,"nt":"マタイ28:1-20","ot":"レビ13"},{"day":47,"nt":"マルコ1:1-20","ot":"レビ14-15"},{"day":48,"nt":"マルコ1:21-45","ot":"レビ16-18"},{"day":49,"nt":"マルコ2:1-22","ot":"レビ19-20"},{"day":50,"nt":"マルコ2:23-3:19","ot":"レビ21-22"},{"day":51,"nt":"マルコ3:20-4:9","ot":"レビ23-24"},{"day":52,"nt":"マルコ4:10-34","ot":"レビ25"},{"day":53,"nt":"マルコ4:35-5:20","ot":"レビ26-27"},{"day":54,"nt":"マルコ5:21-43","ot":"民数記1-2"},{"day":55,"nt":"マルコ6:1-29","ot":"民数記3-4"},{"day":56,"nt":"マルコ6:30-56","ot":"民数記5-6"},{"day":57,"nt":"マルコ7:1-23","ot":"民数記7"},{"day":58,"nt":"マルコ7:24-8:10","ot":"民数記8-10"},{"day":59,"nt":"マルコ8:11-38","ot":"民数記11-13"},{"day":60,"nt":"マルコ9:1-13","ot":"民数記14-15"},{"day":61,"nt":"マルコ9:14-32","ot":"民数記16-17"},{"day":62,"nt":"マルコ9:33-10:12","ot":"民数記18-19"},{"day":63,"nt":"マルコ10:13-34","ot":"民数記20-21"},{"day":64,"nt":"マルコ10:35-52","ot":"民数記22-23"},{"day":65,"nt":"マルコ11:1-25","ot":"民数記24-25"},{"day":66,"nt":"マルコ11:27-12:12","ot":"民数記26-27"},{"day":67,"nt":"マルコ12:13-34","ot":"民数記28-29"},{"day":68,"nt":"マルコ12:35-13:13","ot":"民数記30-31"},{"day":69,"nt":"マルコ13:14-37","ot":"民数記32-33"},{"day":70,"nt":"マルコ14:1-16","ot":"民数記34-36"},{"day":71,"nt":"マルコ14:17-42","ot":"申命記1"},{"day":72,"nt":"マルコ14:43-72","ot":"申命記2-3"},{"day":73,"nt":"マルコ15:1-21","ot":"申命記4"},{"day":74,"nt":"マルコ15:22-47","ot":"申命記5-6"},{"day":75,"nt":"マルコ16:1-20","ot":"申命記7-8"},{"day":76,"nt":"ルカ1:1-23","ot":"申命記9-10"},{"day":77,"nt":"ルカ1:24-56","ot":"申命記11-12"},{"day":78,"nt":"ルカ1:57-80","ot":"申命記13-15"},{"day":79,"nt":"ルカ2:1-20","ot":"申命記16-18"},{"day":80,"nt":"ルカ2:21-40","ot":"申命記19-21"},{"day":81,"nt":"ルカ2:41-3:6","ot":"申命記22-24"},{"day":82,"nt":"ルカ3:7-38","ot":"申命記25-27"},{"day":83,"nt":"ルカ4:1-30","ot":"申命記28"},{"day":84,"nt":"ルカ4:31-44","ot":"申命記29-31"},{"day":85,"nt":"ルカ5:1-26","ot":"申命記32"},{"day":86,"nt":"ルカ5:27-6:5","ot":"申命記33-34"},{"day":87,"nt":"ルカ6:6-26","ot":"ヨシュア1-2"},{"day":88,"nt":"ルカ6:27-49","ot":"ヨシュア3-5"},{"day":89,"nt":"ルカ7:1-17","ot":"ヨシュア6-7"},{"day":90,"nt":"ルカ7:18-35","ot":"ヨシュア8-9"},{"day":91,"nt":"ルカ7:36-8:3","ot":"ヨシュア10-11"},{"day":92,"nt":"ルカ8:4-25","ot":"ヨシュア12-14"},{"day":93,"nt":"ルカ8:26-56","ot":"ヨシュア15-17"},{"day":94,"nt":"ルカ9:1-17","ot":"ヨシュア18-20"},{"day":95,"nt":"ルカ9:18-36","ot":"ヨシュア21-22"},{"day":96,"nt":"ルカ9:37-62","ot":"ヨシュア23-24"},{"day":97,"nt":"ルカ10:1-24","ot":"士師記1-2"},{"day":98,"nt":"ルカ10:25-42","ot":"士師記3-4"},{"day":99,"nt":"ルカ11:1-28","ot":"士師記5-6"},{"day":100,"nt":"ルカ11:29-54","ot":"士師記7-8"},{"day":101,"nt":"ルカ12:1-21","ot":"士師記9"},{"day":102,"nt":"ルカ12:22-40","ot":"士師記10-11"},{"day":103,"nt":"ルカ12:41-59","ot":"士師記12-14"},{"day":104,"nt":"ルカ13:1-21","ot":"士師記15-16"},{"day":105,"nt":"ルカ13:22-14:11","ot":"士師記17-19"},{"day":106,"nt":"ルカ14:12-35","ot":"士師記20-21"},{"day":107,"nt":"ルカ15:1-32","ot":"ルツ1-2"},{"day":108,"nt":"ルカ16:1-18","ot":"ルツ3-4"},{"day":109,"nt":"ルカ16:19-17:10","ot":"Ⅰサムエル1-2"},{"day":110,"nt":"ルカ17:11-37","ot":"Ⅰサムエル3-5"},{"day":111,"nt":"ルカ18:1-17","ot":"Ⅰサムエル6-8"},{"day":112,"nt":"ルカ18:18-43","ot":"Ⅰサムエル9-10"},{"day":113,"nt":"ルカ19:1-27","ot":"Ⅰサムエル11-13"},{"day":114,"nt":"ルカ19:28-48","ot":"Ⅰサムエル14"},{"day":115,"nt":"ルカ20:1-18","ot":"Ⅰサムエル15-16"},{"day":116,"nt":"ルカ20:19-47","ot":"Ⅰサムエル17"},{"day":117,"nt":"ルカ21:1-28","ot":"Ⅰサムエル18-19"},{"day":118,"nt":"ルカ21:29-22:13","ot":"Ⅰサムエル20-21"},{"day":119,"nt":"ルカ22:14-38","ot":"Ⅰサムエル22-24"},{"day":120,"nt":"ルカ22:39-62","ot":"Ⅰサムエル25-26"},{"day":121,"nt":"ルカ22:63-23:12","ot":"Ⅰサムエル27-28"},{"day":122,"nt":"ルカ23:13-38","ot":"Ⅰサムエル29-31"},{"day":123,"nt":"ルカ23:39-24:12","ot":"Ⅱサムエル1-2"},{"day":124,"nt":"ルカ24:13-53","ot":"Ⅱサムエル3-5"},{"day":125,"nt":"ヨハネ1:1-18","ot":"Ⅱサムエル6-8"},{"day":126,"nt":"ヨハネ1:19-34","ot":"Ⅱサムエル9-11"},{"day":127,"nt":"ヨハネ1:35-51","ot":"Ⅱサムエル12-13"},{"day":128,"nt":"ヨハネ2:1-25","ot":"Ⅱサムエル14"},{"day":129,"nt":"ヨハネ3:1-21","ot":"Ⅱサムエル15-16"},{"day":130,"nt":"ヨハネ3:22-4:15","ot":"Ⅱサムエル17-18"},{"day":131,"nt":"ヨハネ4:16-42","ot":"Ⅱサムエル19-20"},{"day":132,"nt":"ヨハネ4:43-5:14","ot":"Ⅱサムエル21-22"},{"day":133,"nt":"ヨハネ5:15-29","ot":"Ⅱサムエル23-24"},{"day":134,"nt":"ヨハネ5:30-47","ot":"Ⅰ列王記1"},{"day":135,"nt":"ヨハネ6:1-21","ot":"Ⅰ列王記2"},{"day":136,"nt":"ヨハネ6:22-40","ot":"Ⅰ列王記3-5"},{"day":137,"nt":"ヨハネ6:41-71","ot":"Ⅰ列王記6-7"},{"day":138,"nt":"ヨハネ7:1-24","ot":"Ⅰ列王記8"},{"day":139,"nt":"ヨハネ7:25-53","ot":"Ⅰ列王記9-10"},{"day":140,"nt":"ヨハネ8:1-20","ot":"Ⅰ列王記11"},{"day":141,"nt":"ヨハネ8:21-38","ot":"Ⅰ列王記12-13"},{"day":142,"nt":"ヨハネ8:39-59","ot":"Ⅰ列王記14-15"},{"day":143,"nt":"ヨハネ9:1-23","ot":"Ⅰ列王記16-17"},{"day":144,"nt":"ヨハネ9:24-41","ot":"Ⅰ列王記18-19"},{"day":145,"nt":"ヨハネ10:1-21","ot":"Ⅰ列王記20-21"},{"day":146,"nt":"ヨハネ10:22-42","ot":"Ⅰ列王記22"},{"day":147,"nt":"ヨハネ11:1-27","ot":"Ⅱ列王記1-2"},{"day":148,"nt":"ヨハネ11:28-57","ot":"Ⅱ列王記3-4"},{"day":149,"nt":"ヨハネ12:1-19","ot":"Ⅱ列王記5"},{"day":150,"nt":"ヨハネ12:20-43","ot":"Ⅱ列王記6-7"},{"day":151,"nt":"ヨハネ12:44-13:17","ot":"Ⅱ列王記8-9"},{"day":152,"nt":"ヨハネ13:18-38","ot":"Ⅱ列王記10-11"},{"day":153,"nt":"ヨハネ14:1-21","ot":"Ⅱ列王記12-13"},{"day":154,"nt":"ヨハネ14:22-15:10","ot":"Ⅱ列王記14-15"},{"day":155,"nt":"ヨハネ15:11-27","ot":"Ⅱ列王記16-17"},{"day":156,"nt":"ヨハネ16:1-16","ot":"Ⅱ列王記18-19"},{"day":157,"nt":"ヨハネ16:17-33","ot":"Ⅱ列王記20-21"},{"day":158,"nt":"ヨハネ17:1-26","ot":"Ⅱ列王記22-23"},{"day":159,"nt":"ヨハネ18:1-24","ot":"Ⅱ列王記24-25"},{"day":160,"nt":"ヨハネ18:25-40","ot":"Ⅰ歴代誌1-2"},{"day":161,"nt":"ヨハネ19:1-22","ot":"Ⅰ歴代誌3-5"},{"day":162,"nt":"ヨハネ19:23-42","ot":"Ⅰ歴代誌6-7"},{"day":163,"nt":"ヨハネ20:1-23","ot":"Ⅰ歴代誌8-10"},{"day":164,"nt":"ヨハネ20:24-21:14","ot":"Ⅰ歴代誌11-12"},{"day":165,"nt":"ヨハネ21:15-25","ot":"Ⅰ歴代誌13-15"},{"day":166,"nt":"使徒1:1-26","ot":"Ⅰ歴代誌16-17"},{"day":167,"nt":"使徒2:1-28","ot":"Ⅰ歴代誌18-20"},{"day":168,"nt":"使徒2:29-47","ot":"Ⅰ歴代誌21-22"},{"day":169,"nt":"使徒3:1-26","ot":"Ⅰ歴代誌23-27"},{"day":170,"nt":"使徒4:1-22","ot":"Ⅰ歴代誌28-29"},{"day":171,"nt":"使徒4:23-5:11","ot":"Ⅱ歴代誌1-4"},{"day":172,"nt":"使徒5:12-42","ot":"Ⅱ歴代誌5-6"},{"day":173,"nt":"使徒6:1-15","ot":"Ⅱ歴代誌7-9"},{"day":174,"nt":"使徒7:1-22","ot":"Ⅱ歴代誌10-12"},{"day":175,"nt":"使徒7:23-43","ot":"Ⅱ歴代誌13-15"},{"day":176,"nt":"使徒7:44-60","ot":"Ⅱ歴代誌16-18"},{"day":177,"nt":"使徒8:1-25","ot":"Ⅱ歴代誌19-20"},{"day":178,"nt":"使徒8:26-9:9","ot":"Ⅱ歴代誌21-23"},{"day":179,"nt":"使徒9:10-30","ot":"Ⅱ歴代誌24-25"},{"day":180,"nt":"使徒9:31-10:8","ot":"Ⅱ歴代誌26-28"},{"day":181,"nt":"使徒10:9-33","ot":"Ⅱ歴代誌29-30"},{"day":182,"nt":"使徒10:34-48","ot":"Ⅱ歴代誌31-32"},{"day":183,"nt":"使徒11:1-30","ot":"Ⅱ歴代誌33-34"},{"day":184,"nt":"使徒12:1-25","ot":"Ⅱ歴代誌35-36"},{"day":185,"nt":"使徒13:1-20","ot":"エズラ1-3"},{"day":186,"nt":"使徒13:21-41","ot":"エズラ4-6"},{"day":187,"nt":"使徒13:42-14:10","ot":"エズラ7-8"},{"day":188,"nt":"使徒14:11-15:5","ot":"エズラ9-10"},{"day":189,"nt":"使徒15:6-29","ot":"ネヘミヤ1-2"},{"day":190,"nt":"使徒15:30-16:10","ot":"ネヘミヤ3-4"},{"day":191,"nt":"使徒16:11-34","ot":"ネヘミヤ5-6"},{"day":192,"nt":"使徒16:35-17:15","ot":"ネヘミヤ7-8"},{"day":193,"nt":"使徒17:16-34","ot":"ネヘミヤ9-11"},{"day":194,"nt":"使徒18:1-23","ot":"ネヘミヤ12-13"},{"day":195,"nt":"使徒18:24-19:20","ot":"エステル1-2"},{"day":196,"nt":"使徒19:21-41","ot":"エステル3-5"},{"day":197,"nt":"使徒20:1-17","ot":"エステル6-10"},{"day":198,"nt":"使徒20:18-38","ot":"ヨブ1-3"},{"day":199,"nt":"使徒21:1-26","ot":"ヨブ4-6"},{"day":200,"nt":"使徒21:27-22:10","ot":"ヨブ7-9"},{"day":201,"nt":"使徒22:11-30","ot":"ヨブ10-12"},{"day":202,"nt":"使徒23:1-15","ot":"ヨブ13-15"},{"day":203,"nt":"使徒23:16-35","ot":"ヨブ16-18"},{"day":204,"nt":"使徒24:1-27","ot":"ヨブ19-21"},{"day":205,"nt":"使徒25:1-22","ot":"ヨブ22-26"},{"day":206,"nt":"使徒25:23-26:11","ot":"ヨブ27-29"},{"day":207,"nt":"使徒26:12-32","ot":"ヨブ30-31"},{"day":208,"nt":"使徒27:1-26","ot":"ヨブ32-34"},{"day":209,"nt":"使徒27:27-28:10","ot":"ヨブ35-37"},{"day":210,"nt":"使徒28:11-31","ot":"ヨブ38-39"},{"day":211,"nt":"ローマ1:1-17","ot":"ヨブ40-42"},{"day":212,"nt":"ローマ1:18-2:4","ot":"詩篇1-6"},{"day":213,"nt":"ローマ2:5-29","ot":"詩篇7-11"},{"day":214,"nt":"ローマ3:1-31","ot":"詩篇12-17"},{"day":215,"nt":"ローマ4:1-25","ot":"詩篇18-20"},{"day":216,"nt":"ローマ5:1-21","ot":"詩篇21-25"},{"day":217,"nt":"ローマ6:1-14","ot":"詩篇26-30"},{"day":218,"nt":"ローマ6:15-7:12","ot":"詩篇31-34"},{"day":219,"nt":"ローマ7:13-8:11","ot":"詩篇35-37"},{"day":220,"nt":"ローマ8:12-30","ot":"詩篇38-41"},{"day":221,"nt":"ローマ8:31-9:5","ot":"詩篇42-46"},{"day":222,"nt":"ローマ9:6-33","ot":"詩篇47-51"},{"day":223,"nt":"ローマ10:1-17","ot":"詩篇52-56"},{"day":224,"nt":"ローマ10:18-11:12","ot":"詩篇57-61"},{"day":225,"nt":"ローマ11:13-36","ot":"詩篇62-67"},{"day":226,"nt":"ローマ12:1-21","ot":"詩篇68-69"},{"day":227,"nt":"ローマ13:1-14","ot":"詩篇70-72"},{"day":228,"nt":"ローマ14:1-23","ot":"詩篇73-76"},{"day":229,"nt":"ローマ15:1-13","ot":"詩篇77-78"},{"day":230,"nt":"ローマ15:14-33","ot":"詩篇79-82"},{"day":231,"nt":"ローマ16:1-27","ot":"詩篇83-87"},{"day":232,"nt":"Ⅰコリント1:1-31","ot":"詩篇88-89"},{"day":233,"nt":"Ⅰコリント2:1-16","ot":"詩篇90-93"},{"day":234,"nt":"Ⅰコリント3:1-23","ot":"詩篇94-99"},{"day":235,"nt":"Ⅰコリント4:1-21","ot":"詩篇100-103"},{"day":236,"nt":"Ⅰコリント5:1-13","ot":"詩篇104-105"},{"day":237,"nt":"Ⅰコリント6:1-20","ot":"詩篇106-107"},{"day":238,"nt":"Ⅰコリント7:1-24","ot":"詩篇108-112"},{"day":239,"nt":"Ⅰコリント7:25-40","ot":"詩篇113-118"},{"day":240,"nt":"Ⅰコリント8:1-13","ot":"詩篇119:1-88"},{"day":241,"nt":"Ⅰコリント9:1-27","ot":"詩篇119:89-176"},{"day":242,"nt":"Ⅰコリント10:1-22","ot":"詩篇120-128"},{"day":243,"nt":"Ⅰコリント10:23-11:16","ot":"詩篇129-135"},{"day":244,"nt":"Ⅰコリント11:17-12:11","ot":"詩篇136-139"},{"day":245,"nt":"Ⅰコリント12:12-31","ot":"詩篇140-144"},{"day":246,"nt":"Ⅰコリント13:1-13","ot":"詩篇145-150"},{"day":247,"nt":"Ⅰコリント14:1-25","ot":"箴言1-3"},{"day":248,"nt":"Ⅰコリント14:26-15:11","ot":"箴言4-6"},{"day":249,"nt":"Ⅰコリント15:12-34","ot":"箴言7-9"},{"day":250,"nt":"Ⅰコリント15:35-58","ot":"箴言10-12"},{"day":251,"nt":"Ⅰコリント16:1-24","ot":"箴言13-15"},{"day":252,"nt":"Ⅱコリント1:1-24","ot":"箴言16-18"},{"day":253,"nt":"Ⅱコリント2:1-17","ot":"箴言19-21"},{"day":254,"nt":"Ⅱコリント3:1-18","ot":"箴言22-23"},{"day":255,"nt":"Ⅱコリント4:1-18","ot":"箴言24-26"},{"day":256,"nt":"Ⅱコリント5:1-21","ot":"箴言27-29"},{"day":257,"nt":"Ⅱコリント6:1-18","ot":"箴言30-31"},{"day":258,"nt":"Ⅱコリント7:1-16","ot":"伝道者の書1-4"},{"day":259,"nt":"Ⅱコリント8:1-24","ot":"伝道者の書5-8"},{"day":260,"nt":"Ⅱコリント9:1-15","ot":"伝道者の書9-12"},{"day":261,"nt":"Ⅱコリント10:1-18","ot":"雅歌1-4"},{"day":262,"nt":"Ⅱコリント11:1-33","ot":"雅歌5-8"},{"day":263,"nt":"Ⅱコリント12:1-21","ot":"イザヤ1-2"},{"day":264,"nt":"Ⅱコリント13:1-13","ot":"イザヤ3-5"},{"day":265,"nt":"ガラテヤ1:1-24","ot":"イザヤ6-8"},{"day":266,"nt":"ガラテヤ2:1-21","ot":"イザヤ9-10"},{"day":267,"nt":"ガラテヤ3:1-14","ot":"イザヤ11-13"},{"day":268,"nt":"ガラテヤ3:15-29","ot":"イザヤ14-16"},{"day":269,"nt":"ガラテヤ4:1-20","ot":"イザヤ17-20"},{"day":270,"nt":"ガラテヤ4:21-5:15","ot":"イザヤ21-23"},{"day":271,"nt":"ガラテヤ5:16-6:18","ot":"イザヤ24-26"},{"day":272,"nt":"エペソ1:1-23","ot":"イザヤ27-28"},{"day":273,"nt":"エペソ2:1-22","ot":"イザヤ29-30"},{"day":274,"nt":"エペソ3:1-21","ot":"イザヤ31-33"},{"day":275,"nt":"エペソ4:1-32","ot":"イザヤ34-36"},{"day":276,"nt":"エペソ5:1-33","ot":"イザヤ37-39"},{"day":277,"nt":"エペソ6:1-24","ot":"イザヤ40-41"},{"day":278,"nt":"ピリピ1:1-26","ot":"イザヤ42-43"},{"day":279,"nt":"ピリピ1:27-2:11","ot":"イザヤ44"},{"day":280,"nt":"ピリピ2:12-30","ot":"イザヤ45-46"},{"day":281,"nt":"ピリピ3:1-21","ot":"イザヤ47-48"},{"day":282,"nt":"ピリピ4:1-23","ot":"イザヤ49-50"},{"day":283,"nt":"コロサイ1:1-20","ot":"イザヤ51-53"},{"day":284,"nt":"コロサイ1:21-2:7","ot":"イザヤ54-56"},{"day":285,"nt":"コロサイ2:8-23","ot":"イザヤ57-59"},{"day":286,"nt":"コロサイ3:1-25","ot":"イザヤ60-62"},{"day":287,"nt":"コロサイ4:1-18","ot":"イザヤ63-64"},{"day":288,"nt":"Ⅰテサロニケ1:1-2:12","ot":"イザヤ65-66"},{"day":289,"nt":"Ⅰテサロニケ2:13-3:10","ot":"エレミヤ1-2"},{"day":290,"nt":"Ⅰテサロニケ3:11-4:18","ot":"エレミヤ3-4"},{"day":291,"nt":"Ⅰテサロニケ5:1-28","ot":"エレミヤ5"},{"day":292,"nt":"Ⅱテサロニケ1:1-2:17","ot":"エレミヤ6-7"},{"day":293,"nt":"Ⅱテサロニケ3:1-18","ot":"エレミヤ8-9"},{"day":294,"nt":"Ⅰテモテ1:1-20","ot":"エレミヤ10-11"},{"day":295,"nt":"Ⅰテモテ2:1-3:13","ot":"エレミヤ12-13"},{"day":296,"nt":"Ⅰテモテ3:14-4:16","ot":"エレミヤ14-15"},{"day":297,"nt":"Ⅰテモテ5:1-25","ot":"エレミヤ16-17"},{"day":298,"nt":"Ⅰテモテ6:1-21","ot":"エレミヤ18-20"},{"day":299,"nt":"Ⅱテモテ1:1-18","ot":"エレミヤ21-22"},{"day":300,"nt":"Ⅱテモテ2:1-26","ot":"エレミヤ23-24"},{"day":301,"nt":"Ⅱテモテ3:1-17","ot":"エレミヤ25-26"},{"day":302,"nt":"Ⅱテモテ4:1-22","ot":"エレミヤ27-29"},{"day":303,"nt":"テトス1:1-16","ot":"エレミヤ30-31"},{"day":304,"nt":"テトス2:1-3:15","ot":"エレミヤ32-33"},{"day":305,"nt":"ピレモン1:1-25","ot":"エレミヤ34-35"},{"day":306,"nt":"ヘブル1:1-14","ot":"エレミヤ36-37"},{"day":307,"nt":"ヘブル2:1-18","ot":"エレミヤ38-39"},{"day":308,"nt":"ヘブル3:1-19","ot":"エレミヤ40-42"},{"day":309,"nt":"ヘブル4:1-16","ot":"エレミヤ43-45"},{"day":310,"nt":"ヘブル5:1-14","ot":"エレミヤ46-48"},{"day":311,"nt":"ヘブル6:1-20","ot":"エレミヤ49"},{"day":312,"nt":"ヘブル7:1-28","ot":"エレミヤ50"},{"day":313,"nt":"ヘブル8:1-13","ot":"エレミヤ51"},{"day":314,"nt":"ヘブル9:1-22","ot":"エレミヤ52・哀歌1"},{"day":315,"nt":"ヘブル9:23-10:18","ot":"哀歌2-3"},{"day":316,"nt":"ヘブル10:19-39","ot":"哀歌4-5"},{"day":317,"nt":"ヘブル11:1-16","ot":"エゼキエル1-3"},{"day":318,"nt":"ヘブル11:17-40","ot":"エゼキエル4-6"},{"day":319,"nt":"ヘブル12:1-17","ot":"エゼキエル7-9"},{"day":320,"nt":"ヘブル12:18-13:8","ot":"エゼキエル10-12"},{"day":321,"nt":"ヘブル13:9-25","ot":"エゼキエル13-15"},{"day":322,"nt":"ヤコブ1:1-27","ot":"エゼキエル16"},{"day":323,"nt":"ヤコブ2:1-26","ot":"エゼキエル17-18"},{"day":324,"nt":"ヤコブ3:1-18","ot":"エゼキエル19-20"},{"day":325,"nt":"ヤコブ4:1-17","ot":"エゼキエル21-22"},{"day":326,"nt":"ヤコブ5:1-20","ot":"エゼキエル23"},{"day":327,"nt":"Ⅰペテロ1:1-21","ot":"エゼキエル24-26"},{"day":328,"nt":"Ⅰペテロ1:22-2:10","ot":"エゼキエル27-28"},{"day":329,"nt":"Ⅰペテロ2:11-25","ot":"エゼキエル29-30"},{"day":330,"nt":"Ⅰペテロ3:1-22","ot":"エゼキエル31-32"},{"day":331,"nt":"Ⅰペテロ4:1-19","ot":"エゼキエル33-34"},{"day":332,"nt":"Ⅰペテロ5:1-14","ot":"エゼキエル35-36"},{"day":333,"nt":"Ⅱペテロ1:1-21","ot":"エゼキエル37-38"},{"day":334,"nt":"Ⅱペテロ2:1-22","ot":"エゼキエル39-40"},{"day":335,"nt":"Ⅱペテロ3:1-18","ot":"エゼキエル41-43"},{"day":336,"nt":"Ⅰヨハネ1:1-10","ot":"エゼキエル44-45"},{"day":337,"nt":"Ⅰヨハネ2:1-29","ot":"エゼキエル46-48"},{"day":338,"nt":"Ⅰヨハネ3:1-24","ot":"ダニエル1-2"},{"day":339,"nt":"Ⅰヨハネ4:1-21","ot":"ダニエル3-4"},{"day":340,"nt":"Ⅰヨハネ5:1-21","ot":"ダニエル5-6"},{"day":341,"nt":"Ⅱヨハネ","ot":"ダニエル7-8"},{"day":342,"nt":"Ⅲヨハネ","ot":"ダニエル9-10"},{"day":343,"nt":"ユダ","ot":"ダニエル11-12"},{"day":344,"nt":"黙示録1:1-20","ot":"ホセア1-4"},{"day":345,"nt":"黙示録2:1-17","ot":"ホセア5-8"},{"day":346,"nt":"黙示録2:18-3:6","ot":"ホセア9-11"},{"day":347,"nt":"黙示録3:7-22","ot":"ホセア12-14"},{"day":348,"nt":"黙示録4:1-5:8","ot":"ヨエル1-3"},{"day":349,"nt":"黙示録5:9-6:17","ot":"アモス1-3"},{"day":350,"nt":"黙示録7:1-17","ot":"アモス4-5"},{"day":351,"nt":"黙示録8:1-9:12","ot":"アモス6-9"},{"day":352,"nt":"黙示録9:13-10:11","ot":"オバデヤ"},{"day":353,"nt":"黙示録11:1-19","ot":"ヨナ1-4"},{"day":354,"nt":"黙示録12:1-18","ot":"ミカ1-4"},{"day":355,"nt":"黙示録13:1-18","ot":"ミカ5-7"},{"day":356,"nt":"黙示録14:1-20","ot":"ナホム1-3"},{"day":357,"nt":"黙示録15:1-16:11","ot":"ハバクク1-3"},{"day":358,"nt":"黙示録16:12-17:8","ot":"ゼパニヤ1-3"},{"day":359,"nt":"黙示録17:9-18:10","ot":"ハガイ1-2"},{"day":360,"nt":"黙示録18:11-24","ot":"ゼカリヤ1-4"},{"day":361,"nt":"黙示録19:1-21","ot":"ゼカリヤ5-8"},{"day":362,"nt":"黙示録20:1-15","ot":"ゼカリヤ9-11"},{"day":363,"nt":"黙示録21:1-27","ot":"ゼカリヤ12-14"},{"day":364,"nt":"黙示録22:1-21","ot":"マラキ1-4"}],"progress":{},"extraReadings":[],"startDate":"2027-01-01","planName":"1年間 聖書通読表（364日）","bookLookup":[["ガラテヤの信徒への手紙","gal"],["エフェソの信徒への手紙","eph"],["フィリピの信徒への手紙","php"],["コロサイの信徒への手紙","col"],["ローマの信徒への手紙","rom"],["マタイによる福音書","mat"],["マルコによる福音書","mrk"],["ヨハネによる福音書","jhn"],["ガラテヤ人への手紙","gal"],["コロサイ人への手紙","col"],["ヘブライ人への手紙","heb"],["ルカによる福音書","luk"],["ローマ人への手紙","rom"],["エペソ人への手紙","eph"],["ピリピ人への手紙","php"],["ピレモンへの手紙","phm"],["ヘブル人への手紙","heb"],["コヘレトの言葉","ecc"],["マタイの福音書","mat"],["マルコの福音書","mrk"],["ヨハネの福音書","jhn"],["テサロニケ第一","1th"],["第一テサロニケ","1th"],["テサロニケ第二","2th"],["第二テサロニケ","2th"],["テトスへの手紙","tit"],["ヨハネの手紙一","1jn"],["ヨハネの手紙二","2jn"],["ヨハネの手紙三","3jn"],["ヨハネの黙示録","rev"],["出エジプト記","exo"],["サムエル記上","1sa"],["第一サムエル","1sa"],["サムエル記下","2sa"],["第二サムエル","2sa"],["エゼキエル書","ezk"],["ルカの福音書","luk"],["コリント第一","1co"],["第一コリント","1co"],["コリント第二","2co"],["第二コリント","2co"],["Ⅰテサロニケ","1th"],["1テサロニケ","1th"],["テサロニケⅠ","1th"],["Ⅱテサロニケ","2th"],["2テサロニケ","2th"],["テサロニケⅡ","2th"],["ヤコブの手紙","jas"],["出エジプト","exo"],["ヨシュア記","jos"],["Ⅰサムエル","1sa"],["1サムエル","1sa"],["サムエル上","1sa"],["Ⅱサムエル","2sa"],["2サムエル","2sa"],["サムエル下","2sa"],["第一列王記","1ki"],["第二列王記","2ki"],["第一歴代誌","1ch"],["第二歴代誌","2ch"],["ネヘミヤ記","neh"],["エステル記","est"],["伝道者の書","ecc"],["エレミヤ書","jer"],["エゼキエル","ezk"],["ダニエル書","dan"],["オバデヤ書","oba"],["ハバクク書","hab"],["ゼパニヤ書","zep"],["ゼファニヤ","zep"],["ゼカリヤ書","zec"],["使徒の働き","act"],["Ⅰコリント","1co"],["1コリント","1co"],["コリントⅠ","1co"],["コリント前","1co"],["Ⅱコリント","2co"],["2コリント","2co"],["コリントⅡ","2co"],["コリント後","2co"],["テモテ第一","1ti"],["第一テモテ","1ti"],["テモテ第二","2ti"],["第二テモテ","2ti"],["フィレモン","phm"],["ペテロ第一","1pe"],["第一ペテロ","1pe"],["ペテロ第二","2pe"],["第二ペテロ","2pe"],["ヨハネ第一","1jn"],["第一ヨハネ","1jn"],["ヨハネ第二","2jn"],["第二ヨハネ","2jn"],["ヨハネ第三","3jn"],["第三ヨハネ","3jn"],["ユダの手紙","jud"],["ヨシュア","jos"],["Ⅰ列王記","1ki"],["列王記上","1ki"],["1列王記","1ki"],["Ⅱ列王記","2ki"],["列王記下","2ki"],["2列王記","2ki"],["Ⅰ歴代誌","1ch"],["歴代誌上","1ch"],["1歴代誌","1ch"],["Ⅱ歴代誌","2ch"],["歴代誌下","2ch"],["2歴代誌","2ch"],["エズラ記","ezr"],["ネヘミヤ","neh"],["エステル","est"],["コヘレト","ecc"],["伝道の書","ecc"],["イザヤ書","isa"],["エレミヤ","jer"],["ダニエル","dan"],["ホセア書","hos"],["ヨエル書","jol"],["アモス書","amo"],["オバデヤ","oba"],["ナホム書","nam"],["ハバクク","hab"],["ゼパニヤ","zep"],["ハガイ書","hag"],["ゼカリヤ","zec"],["マラキ書","mal"],["使徒行伝","act"],["ガラテヤ","gal"],["エフェソ","eph"],["フィリピ","php"],["コロサイ","col"],["Ⅰテモテ","1ti"],["1テモテ","1ti"],["テモテⅠ","1ti"],["Ⅱテモテ","2ti"],["2テモテ","2ti"],["テモテⅡ","2ti"],["ピレモン","phm"],["ヘブライ","heb"],["Ⅰペテロ","1pe"],["1ペテロ","1pe"],["Ⅰペトロ","1pe"],["1ペトロ","1pe"],["Ⅱペテロ","2pe"],["2ペテロ","2pe"],["Ⅱペトロ","2pe"],["2ペトロ","2pe"],["Ⅰヨハネ","1jn"],["1ヨハネ","1jn"],["Ⅱヨハネ","2jn"],["2ヨハネ","2jn"],["Ⅲヨハネ","3jn"],["3ヨハネ","3jn"],["創世記","gen"],["レビ記","lev"],["民数記","num"],["申命記","deu"],["士師記","jdg"],["ルツ記","rut"],["列王上","1ki"],["列王下","2ki"],["歴代上","1ch"],["歴代下","2ch"],["エズラ","ezr"],["ヨブ記","job"],["イザヤ","isa"],["ホセア","hos"],["ヨエル","jol"],["アモス","amo"],["ヨナ書","jon"],["ミカ書","mic"],["ナホム","nam"],["ハガイ","hag"],["マラキ","mal"],["マタイ","mat"],["マルコ","mrk"],["ヨハネ","jhn"],["ローマ","rom"],["エペソ","eph"],["ピリピ","php"],["テトス","tit"],["ヘブル","heb"],["ヤコブ","jas"],["黙示録","rev"],["レビ","lev"],["士師","jdg"],["ルツ","rut"],["ヨブ","job"],["詩篇","psa"],["詩編","psa"],["箴言","pro"],["雅歌","sng"],["哀歌","lam"],["ヨナ","jon"],["ミカ","mic"],["ルカ","luk"],["使徒","act"],["ユダ","jud"],["創","gen"],["出","exo"],["民","num"],["申","deu"],["詩","psa"],["箴","pro"],["伝","ecc"],["雅","sng"],["哀","lam"]],"bookCatalog":[{"name":"創世記","code":"gen","testament":"OT","order":1},{"name":"出エジプト記","code":"exo","testament":"OT","order":2},{"name":"レビ記","code":"lev","testament":"OT","order":3},{"name":"民数記","code":"num","testament":"OT","order":4},{"name":"申命記","code":"deu","testament":"OT","order":5},{"name":"ヨシュア記","code":"jos","testament":"OT","order":6},{"name":"士師記","code":"jdg","testament":"OT","order":7},{"name":"ルツ記","code":"rut","testament":"OT","order":8},{"name":"Ⅰサムエル","code":"1sa","testament":"OT","order":9},{"name":"Ⅱサムエル","code":"2sa","testament":"OT","order":10},{"name":"Ⅰ列王記","code":"1ki","testament":"OT","order":11},{"name":"Ⅱ列王記","code":"2ki","testament":"OT","order":12},{"name":"Ⅰ歴代誌","code":"1ch","testament":"OT","order":13},{"name":"Ⅱ歴代誌","code":"2ch","testament":"OT","order":14},{"name":"エズラ記","code":"ezr","testament":"OT","order":15},{"name":"ネヘミヤ記","code":"neh","testament":"OT","order":16},{"name":"エステル記","code":"est","testament":"OT","order":17},{"name":"ヨブ記","code":"job","testament":"OT","order":18},{"name":"詩篇","code":"psa","testament":"OT","order":19},{"name":"箴言","code":"pro","testament":"OT","order":20},{"name":"伝道者の書","code":"ecc","testament":"OT","order":21},{"name":"雅歌","code":"sng","testament":"OT","order":22},{"name":"イザヤ書","code":"isa","testament":"OT","order":23},{"name":"エレミヤ書","code":"jer","testament":"OT","order":24},{"name":"哀歌","code":"lam","testament":"OT","order":25},{"name":"エゼキエル書","code":"ezk","testament":"OT","order":26},{"name":"ダニエル書","code":"dan","testament":"OT","order":27},{"name":"ホセア書","code":"hos","testament":"OT","order":28},{"name":"ヨエル書","code":"jol","testament":"OT","order":29},{"name":"アモス書","code":"amo","testament":"OT","order":30},{"name":"オバデヤ書","code":"oba","testament":"OT","order":31},{"name":"ヨナ書","code":"jon","testament":"OT","order":32},{"name":"ミカ書","code":"mic","testament":"OT","order":33},{"name":"ナホム書","code":"nam","testament":"OT","order":34},{"name":"ハバクク書","code":"hab","testament":"OT","order":35},{"name":"ゼパニヤ書","code":"zep","testament":"OT","order":36},{"name":"ハガイ書","code":"hag","testament":"OT","order":37},{"name":"ゼカリヤ書","code":"zec","testament":"OT","order":38},{"name":"マラキ書","code":"mal","testament":"OT","order":39},{"name":"マタイ","code":"mat","testament":"NT","order":40},{"name":"マルコ","code":"mrk","testament":"NT","order":41},{"name":"ルカ","code":"luk","testament":"NT","order":42},{"name":"ヨハネ","code":"jhn","testament":"NT","order":43},{"name":"使徒の働き","code":"act","testament":"NT","order":44},{"name":"ローマ","code":"rom","testament":"NT","order":45},{"name":"Ⅰコリント","code":"1co","testament":"NT","order":46},{"name":"Ⅱコリント","code":"2co","testament":"NT","order":47},{"name":"ガラテヤ","code":"gal","testament":"NT","order":48},{"name":"エペソ","code":"eph","testament":"NT","order":49},{"name":"ピリピ","code":"php","testament":"NT","order":50},{"name":"コロサイ","code":"col","testament":"NT","order":51},{"name":"Ⅰテサロニケ","code":"1th","testament":"NT","order":52},{"name":"Ⅱテサロニケ","code":"2th","testament":"NT","order":53},{"name":"Ⅰテモテ","code":"1ti","testament":"NT","order":54},{"name":"Ⅱテモテ","code":"2ti","testament":"NT","order":55},{"name":"テトス","code":"tit","testament":"NT","order":56},{"name":"ピレモン","code":"phm","testament":"NT","order":57},{"name":"ヘブル","code":"heb","testament":"NT","order":58},{"name":"ヤコブ","code":"jas","testament":"NT","order":59},{"name":"Ⅰペテロ","code":"1pe","testament":"NT","order":60},{"name":"Ⅱペテロ","code":"2pe","testament":"NT","order":61},{"name":"Ⅰヨハネ","code":"1jn","testament":"NT","order":62},{"name":"Ⅱヨハネ","code":"2jn","testament":"NT","order":63},{"name":"Ⅲヨハネ","code":"3jn","testament":"NT","order":64},{"name":"ユダ","code":"jud","testament":"NT","order":65},{"name":"黙示録","code":"rev","testament":"NT","order":66}],"verseCounts":{"gen":[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26],"exo":[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38],"lev":[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34],"num":[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13],"deu":[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12],"jos":[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33],"jdg":[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25],"rut":[22,23,18,22],"1sa":[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13],"2sa":[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25],"1ki":[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53],"2ki":[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30],"1ch":[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30],"2ch":[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23],"ezr":[11,70,13,24,17,22,28,36,15,44],"neh":[11,20,32,23,19,19,73,18,38,39,36,47,31],"est":[22,23,15,17,14,14,10,17,32,3],"job":[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17],"psa":[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6],"pro":[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31],"ecc":[18,26,22,16,20,12,29,17,18,20,10,14],"sng":[17,17,11,16,16,13,13,14],"isa":[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24],"jer":[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34],"lam":[22,22,66,22,22],"ezk":[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35],"dan":[21,49,30,37,31,28,28,27,27,21,45,13],"hos":[11,23,5,19,15,11,16,14,17,15,12,14,16,9],"jol":[20,32,21],"amo":[15,16,15,13,27,14,17,14,15],"oba":[21],"jon":[17,10,10,11],"mic":[16,13,12,13,15,16,20],"nam":[15,13,19],"hab":[17,20,19],"zep":[18,15,20],"hag":[15,23],"zec":[21,13,10,14,11,15,14,23,17,12,17,14,9,21],"mal":[14,17,18,6],"mat":[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20],"mrk":[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20],"luk":[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53],"jhn":[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25],"act":[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31],"rom":[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27],"1co":[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24],"2co":[24,17,18,18,21,18,16,24,15,18,33,21,14],"gal":[24,21,29,31,26,18],"eph":[23,22,21,32,33,24],"php":[30,30,21,23],"col":[29,23,25,18],"1th":[10,20,13,18,28],"2th":[12,17,18],"1ti":[20,15,16,16,25,21],"2ti":[18,26,17,22],"tit":[16,15,15],"phm":[25],"heb":[14,18,19,16,14,20,28,13,28,39,40,29,25],"jas":[27,26,18,17,20],"1pe":[25,25,22,19,14],"2pe":[21,22,18],"1jn":[10,29,24,21,21],"2jn":[13],"3jn":[14],"jud":[25],"rev":[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21]}}</script>
+<script>
+(function () {
+  var STORAGE_KEY = 'bible-reading-standalone-v2';
+  var THEME_KEY = 'bible-reading-standalone-theme';
+  var initial = JSON.parse(document.getElementById('initial-data').textContent || '{}');
+  var bookLookup = initial.bookLookup || [];
+  var bookCatalog = initial.bookCatalog || [];
+  var verseCounts = initial.verseCounts || {};
+
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) {
+    try {
+      localStorage.setItem(k, v);
+      var rb = localStorage.getItem(k);
+      return rb !== null && rb.length === v.length;
+    } catch (e) { return false; }
+  }
+  function canPersist() {
+    try {
+      var tk = '__bible_standalone_test__';
+      localStorage.setItem(tk, '1');
+      var ok = localStorage.getItem(tk) === '1';
+      localStorage.removeItem(tk);
+      return ok;
+    } catch (e) { return false; }
+  }
+  var storageBlocked = !canPersist();
+
+  function defaultJan1() {
+    return '2027-01-01';
+  }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function parseLocal(s) {
+    var m = (s || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (!m) { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+    return new Date(+m[1], +m[2] - 1, +m[3]);
+  }
+  function addDays(s, off) {
+    var d = parseLocal(s); d.setDate(d.getDate() + off);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function diffDays(a, b) {
+    var da = parseLocal(a), db = parseLocal(b);
+    return Math.round((Date.UTC(db.getFullYear(), db.getMonth(), db.getDate()) - Date.UTC(da.getFullYear(), da.getMonth(), da.getDate())) / 86400000);
+  }
+  var WD = ['日', '月', '火', '水', '木', '金', '土'];
+  function fmtDate(s, withYear) {
+    var d = parseLocal(s);
+    return (withYear ? d.getFullYear() + '年' : '') + (d.getMonth() + 1) + '/' + d.getDate() + ' (' + WD[d.getDay()] + ')';
+  }
+  function findCode(raw) {
+    var norm = (raw || '').trim().replace(/^1/, 'Ⅰ').replace(/^2/, 'Ⅱ').replace(/^3/, 'Ⅲ');
+    for (var i = 0; i < bookLookup.length; i++) {
+      if (norm.indexOf(bookLookup[i][0]) === 0) return bookLookup[i][1];
+    }
+    return null;
+  }
+  function parseSpan(passage) {
+    var text = (passage || '').trim();
+    if (!text) return [];
+    var segs = text.split(/[・、,／/]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var opts = [];
+    segs.forEach(function (seg) {
+      var m = seg.match(/^([^\d:]+?)\s*(\d.*)?$/);
+      var rawBook = m ? m[1].trim() : seg;
+      var ref = m && m[2] ? m[2].trim() : '';
+      var code = findCode(rawBook);
+      if (!code) return;
+      var cv = ref.match(/^(\d+):(\d+)-(\d+):(\d+)$/);
+      if (cv) {
+        for (var ch = +cv[1]; ch <= +cv[3]; ch++) {
+          opts.push({ code: code, rawBook: rawBook, chapter: ch, startV: ch === +cv[1] ? +cv[2] : 1, endV: ch === +cv[3] ? +cv[4] : null });
+        }
+        return;
+      }
+      var sv = ref.match(/^(\d+):(\d+)-(\d+)$/);
+      if (sv) { opts.push({ code: code, rawBook: rawBook, chapter: +sv[1], startV: +sv[2], endV: +sv[3] }); return; }
+      var cr = ref.match(/^(\d+)-(\d+)$/);
+      if (cr) {
+        for (var c = +cr[1]; c <= +cr[2]; c++) opts.push({ code: code, rawBook: rawBook, chapter: c, startV: 1, endV: null });
+        return;
+      }
+      var sc = ref.match(/^(\d+)$/);
+      opts.push({ code: code, rawBook: rawBook, chapter: sc ? +sc[1] : 1, startV: 1, endV: null });
+    });
+    return opts;
+  }
+  function bmAudioTarget(bm) {
+    var bCode = bm ? (bm.code || bm.bookCode) : null;
+    if (!bm || !bCode || !bm.chapter) return null;
+    var maxV = chVerses(bCode, bm.chapter);
+    if (maxV > 0 && bm.verse >= maxV && (bm.nextLabel || '').indexOf('（完了）') < 0) {
+      var nb = nextBibleCh(bCode, bm.chapter);
+      if (nb) return { code: nb.code, rawBook: nb.rawBook, chapter: nb.chapter };
+    }
+    return { code: bCode, rawBook: bm.rawBook, chapter: bm.chapter };
+  }
+  function dramaUrl(passage, bm) {
+    var bt = bmAudioTarget(bm);
+    if (bt) return 'https://prs.app/ja/bible/' + bt.code + '.' + bt.chapter + '.jdb';
+    var opts = parseSpan(passage);
+    if (!opts.length) return null;
+    return 'https://prs.app/ja/bible/' + opts[0].code + '.' + opts[0].chapter + '.jdb';
+  }
+  function findAheadUnread(side, afterDay) {
+    var hasAhead = false;
+    for (var i = 0; i < state.plan.length; i++) {
+      var d0 = state.plan[i];
+      if (d0.day <= afterDay) continue;
+      var p0 = side === 'NT' ? d0.nt : d0.ot;
+      if (p0 && getStatus((state.progress[d0.day] || {})[side], p0) !== 'unread') { hasAhead = true; break; }
+    }
+    if (!hasAhead) return null;
+    for (var j = 0; j < state.plan.length; j++) {
+      var d = state.plan[j];
+      if (d.day <= afterDay) continue;
+      var p = side === 'NT' ? d.nt : d.ot;
+      if (!p) continue;
+      var r = (state.progress[d.day] || {})[side];
+      var st = getStatus(r, p);
+      if (st === 'done') continue;
+      if (st === 'partial' && r.stoppedAt) {
+        var bt = bmAudioTarget(r.stoppedAt);
+        return { day: d.day, passage: p, nextLabel: r.stoppedAt.nextLabel, stoppedLabel: r.stoppedAt.label, isPartial: true, audioLabel: bt ? bt.rawBook + bt.chapter + '章から' : '', audioUrl: bt ? 'https://prs.app/ja/bible/' + bt.code + '.' + bt.chapter + '.jdb' : null };
+      }
+      var opts = parseSpan(p);
+      return { day: d.day, passage: p, nextLabel: p, isPartial: false, audioLabel: opts.length ? opts[0].rawBook + opts[0].chapter + '章から' : '', audioUrl: dramaUrl(p, null) };
+    }
+    return null;
+  }
+  function buildBookmark(passage, optIdx, verse) {
+    var opts = parseSpan(passage);
+    var opt = opts[optIdx] || opts[0];
+    if (!opt) return null;
+    var nv = verse + 1;
+    var label = opt.rawBook + opt.chapter + ':' + verse + 'まで';
+    var nextLabel = '';
+    if (optIdx === opts.length - 1) {
+      nextLabel = opt.endV ? (nv <= opt.endV ? opt.rawBook + opt.chapter + ':' + nv + (nv < opt.endV ? '-' + opt.endV : '') : opt.rawBook + opt.chapter + ':' + opt.endV + '（完了）') : opt.rawBook + opt.chapter + ':' + nv + '〜';
+    } else {
+      var last = opts[opts.length - 1];
+      nextLabel = opt.rawBook + opt.chapter + ':' + nv + '〜' + (last.code === opt.code ? '' : last.rawBook) + (last.endV ? last.chapter + ':' + last.endV : last.chapter + '章');
+    }
+    var bk = findBook(opt.code);
+    return { code: opt.code, bookCode: opt.code, bookName: bk.name || opt.rawBook, rawBook: opt.rawBook, chapter: opt.chapter, verse: verse, label: label, nextLabel: nextLabel };
+  }
+  function getStatus(rec, passage) {
+    if (!rec) return 'unread';
+    if (rec.done) return 'done';
+    if (rec.stoppedAt) return 'partial';
+    return 'unread';
+  }
+  function firstUnreadBefore(side, beforeDay) {
+    for (var i = 0; i < state.plan.length; i++) {
+      var d = state.plan[i];
+      if (d.day >= beforeDay) break;
+      var p = side === 'NT' ? d.nt : d.ot;
+      if (p && getStatus((state.progress[d.day] || {})[side], p) !== 'done') return d;
+    }
+    return null;
+  }
+  function load() {
+    var raw = safeGet(STORAGE_KEY);
+    var def = { plan: initial.plan || [], progress: initial.progress || {}, extraReadings: initial.extraReadings || [], startDate: initial.startDate || defaultJan1(), planName: initial.planName || '聖書通読表' };
+    if (!raw) return def;
+    try {
+      var parsed = JSON.parse(raw);
+      return {
+        plan: Array.isArray(parsed.plan) && parsed.plan.length ? parsed.plan : def.plan,
+        progress: parsed.progress || {},
+        extraReadings: Array.isArray(parsed.extraReadings) ? parsed.extraReadings : def.extraReadings,
+        startDate: parsed.startDate || def.startDate,
+        planName: parsed.planName || def.planName
+      };
+    } catch (e) {
+      return def;
+    }
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmtMd(s) {
+    var m = (s || '').match(/^\d{4}-(\d{1,2})-(\d{1,2})$/);
+    return m ? (+m[1]) + '月' + (+m[2]) + '日' : s;
+  }
+  function findBook(code) {
+    for (var i = 0; i < bookCatalog.length; i++) if (bookCatalog[i].code === code) return bookCatalog[i];
+    return bookCatalog[0] || { name: '', code: code, testament: 'OT', order: 0 };
+  }
+  function nextBibleCh(code, ch) {
+    var b = findBook(code);
+    var maxC = (verseCounts[code] || []).length || 1;
+    if (ch < maxC) return { code: b.code, rawBook: b.name, chapter: ch + 1 };
+    for (var i = 0; i < bookCatalog.length; i++) {
+      if (bookCatalog[i].order === b.order + 1) return { code: bookCatalog[i].code, rawBook: bookCatalog[i].name, chapter: 1 };
+    }
+    return null;
+  }
+  function prevBibleCh(code, ch) {
+    var b = findBook(code);
+    if (ch > 1) return { code: b.code, rawBook: b.name, chapter: ch - 1 };
+    for (var i = 0; i < bookCatalog.length; i++) {
+      if (bookCatalog[i].order === b.order - 1) {
+        var mc = (verseCounts[bookCatalog[i].code] || []).length || 1;
+        return { code: bookCatalog[i].code, rawBook: bookCatalog[i].name, chapter: mc };
+      }
+    }
+    return null;
+  }
+  function findPlanDayForCh(side, code, ch) {
+    for (var i = 0; i < state.plan.length; i++) {
+      var d = state.plan[i];
+      var p = side === 'NT' ? d.nt : d.ot;
+      if (!p) continue;
+      var opts = parseSpan(p);
+      for (var j = 0; j < opts.length; j++) {
+        if (opts[j].code === code && opts[j].chapter === ch) return { day: d, opt: opts[j], passage: p, optIdx: j };
+      }
+    }
+    return null;
+  }
+  function formatExtraLabel(bName, code, sCh, sV, eCh, eV) {
+    var sMax = chVerses(code, sCh), eMax = chVerses(code, eCh);
+    if (sCh === eCh) {
+      if (sV <= 1 && eV >= sMax) return bName + sCh + '章';
+      if (sV === eV) return bName + sCh + ':' + sV;
+      return bName + sCh + ':' + sV + '-' + eV;
+    }
+    if (sV <= 1 && eV >= eMax) return bName + sCh + '-' + eCh + '章';
+    return bName + sCh + ':' + sV + '-' + eCh + ':' + eV;
+  }
+  function computeOverlap(passage) {
+    var active = (state.extraReadings || []).filter(function (e) { return e.applyToPlan; });
+    if (!passage || !active.length) return { has: false, full: false, entries: [], rem: null, latest: null, coveredSetMap: {} };
+    var opts = parseSpan(passage), total = 0, cov = 0, matched = {}, rem = [], latest = null, coveredSetMap = {};
+    opts.forEach(function (o) {
+      var maxV = chVerses(o.code, o.chapter);
+      var os = Math.max(1, o.startV || 1), oe = o.endV ? Math.min(maxV, o.endV) : maxV;
+      total += Math.max(0, oe - os + 1);
+      var set = {};
+      active.forEach(function (e) {
+        if (e.bookCode !== o.code || o.chapter < e.startChapter || o.chapter > e.endChapter) return;
+        var es = o.chapter === e.startChapter ? Math.max(1, e.startVerse) : 1;
+        var ee = o.chapter === e.endChapter ? Math.min(maxV, e.endVerse) : maxV;
+        var a = Math.max(os, es), b = Math.min(oe, ee);
+        if (a > b) return;
+        for (var v = a; v <= b; v++) set[v] = true;
+        var part = (a === 1 && b === maxV) ? o.rawBook + o.chapter + '章' : (a === b ? o.rawBook + o.chapter + ':' + a : o.rawBook + o.chapter + ':' + a + '-' + b);
+        if (!matched[e.id]) matched[e.id] = { entry: e, parts: [] };
+        matched[e.id].parts.push(part);
+        if (!latest || e.readDate > latest) latest = e.readDate;
+      });
+      coveredSetMap[o.code + ':' + o.chapter] = set;
+      var run = null;
+      for (var vv = os; vv <= oe; vv++) {
+        if (set[vv]) {
+          cov++;
+          if (run != null) { rem.push(run === vv - 1 ? o.rawBook + o.chapter + ':' + run : o.rawBook + o.chapter + ':' + run + '-' + (vv - 1)); run = null; }
+        } else if (run == null) run = vv;
+      }
+      if (run != null) rem.push(run === oe ? o.rawBook + o.chapter + ':' + run : o.rawBook + o.chapter + ':' + run + '-' + oe);
+    });
+    if (cov === 0) return { has: false, full: false, entries: [], rem: null, latest: null, coveredSetMap: {} };
+    var entries = Object.keys(matched).map(function (k) {
+      return { entry: matched[k].entry, label: matched[k].parts.length <= 2 ? matched[k].parts.join('・') : matched[k].entry.label };
+    }).sort(function (a, b) { return b.entry.readDate.localeCompare(a.entry.readDate); });
+    return { has: true, full: cov >= total, entries: entries, rem: cov >= total ? null : (rem.slice(0, 2).join('・')), latest: latest, coveredSetMap: coveredSetMap };
+  }
+
+  var state = load();
+  var tab = 'today';
+  var filter = 'all';
+  var search = '';
+  var viewDay = { NT: null, OT: null };
+  var pinnedCont = { NT: null, OT: null };
+  var openPicker = {};
+  var openNote = {};
+  var pickerDraft = {};
+  var extraFormOpen = false;
+  var extraDraft = { code: 'psa', sCh: 23, sV: 1, eCh: 23, eV: 6, readDate: todayStr(), apply: true, note: '' };
+  var undoPrev = null;
+  var undoExtra = null;
+  var confirmFullReset = false;
+  var toastTimer = null;
+
+  function exportBackupFile() {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'bible-reading-backup-' + todayStr() + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function renderStorageWarn() {
+    var root = document.getElementById('storageWarnRoot');
+    if (!root) return;
+    if (!storageBlocked) { root.innerHTML = ''; return; }
+    root.innerHTML = '<div style="padding:0 16px"><div class="storage-warn"><span>この表示環境（埋め込み枠・シークレットモード等）ではブラウザの自動保存が制限されているため、リロードすると記録や設定がリセットされる場合があります。HTMLファイルをブラウザで直接開くか、バックアップを保存してください。</span><button type="button" class="btn" id="warnExportBtn" style="min-height:32px;padding:4px 10px;font-size:11px">バックアップ保存</button></div></div>';
+    var btn = document.getElementById('warnExportBtn');
+    if (btn) btn.onclick = exportBackupFile;
+  }
+  function save() {
+    var ok = safeSet(STORAGE_KEY, JSON.stringify(state));
+    storageBlocked = !ok;
+    renderStorageWarn();
+    return ok;
+  }
+  function applyTheme(t) {
+    if (t === 'dark') document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+    document.getElementById('themeBtn').textContent = t === 'dark' ? '明' : '暗';
+    safeSet(THEME_KEY, t);
+  }
+  applyTheme(safeGet(THEME_KEY) || 'light');
+
+  function showToast(msg, prev, prevExtra) {
+    undoPrev = prev || null;
+    undoExtra = prevExtra !== undefined ? prevExtra : null;
+    if (toastTimer) clearTimeout(toastTimer);
+    var root = document.getElementById('toastRoot');
+    root.innerHTML = '<div class="toast"><span>' + esc(msg) + '</span>' + (undoPrev ? '<button type="button" id="undoBtn">元に戻す</button>' : '') + '</div>';
+    if (undoPrev) {
+      document.getElementById('undoBtn').onclick = function () {
+        state.progress = undoPrev;
+        if (undoExtra !== null) state.extraReadings = undoExtra;
+        save(); showToast('元に戻しました'); render();
+      };
+    }
+    toastTimer = setTimeout(function () { root.innerHTML = ''; undoPrev = null; undoExtra = null; }, 4200);
+  }
+  function cloneProgress() { return JSON.parse(JSON.stringify(state.progress)); }
+  function cloneExtras() { return JSON.parse(JSON.stringify(state.extraReadings || [])); }
+  function scheduledInfo() {
+    var raw = diffDays(state.startDate, todayStr()) + 1;
+    var clamped = Math.max(1, Math.min(state.plan.length || 1, raw));
+    return { raw: raw, clamped: clamped };
+  }
+  function findDay(n) {
+    for (var i = 0; i < state.plan.length; i++) if (state.plan[i].day === n) return state.plan[i];
+    return state.plan[0];
+  }
+  function chVerses(code, ch) {
+    var arr = verseCounts[code];
+    return arr && arr[ch - 1] ? arr[ch - 1] : 30;
+  }
+  function optVerses(opt) {
+    var t = chVerses(opt.code, opt.chapter);
+    var s = Math.max(1, opt.startV || 1);
+    var e = opt.endV ? Math.min(t, opt.endV) : t;
+    return Math.max(0, e - s + 1);
+  }
+  function passageVerses(p) {
+    return parseSpan(p).reduce(function (sum, o) { return sum + optVerses(o); }, 0);
+  }
+  function readVerses(p, rec) {
+    if (!p) return 0;
+    var opts = parseSpan(p), total = passageVerses(p);
+    if (rec && rec.done) return total;
+    var ov = computeOverlap(p);
+    var stopIdx = -1;
+    if (rec && rec.stoppedAt) {
+      var bmCode = rec.stoppedAt.code || rec.stoppedAt.bookCode;
+      for (var s = 0; s < opts.length; s++) {
+        if (opts[s].code === bmCode && opts[s].chapter === rec.stoppedAt.chapter) { stopIdx = s; break; }
+      }
+    }
+    var sum = 0;
+    opts.forEach(function (o, idx) {
+      var t = chVerses(o.code, o.chapter);
+      var os = Math.max(1, o.startV || 1), oe = o.endV ? Math.min(t, o.endV) : t;
+      if (stopIdx >= 0 && idx < stopIdx) { sum += Math.max(0, oe - os + 1); return; }
+      var set = {};
+      if (stopIdx >= 0 && idx === stopIdx) {
+        var st = Math.max(os - 1, Math.min(oe, rec.stoppedAt.verse));
+        for (var v = os; v <= st; v++) set[v] = true;
+      }
+      var exSet = ov.coveredSetMap[o.code + ':' + o.chapter] || {};
+      Object.keys(exSet).forEach(function (k) { set[k] = true; });
+      sum += Object.keys(set).length;
+    });
+    return Math.min(total, sum);
+  }
+  function makePace(total, read, sched) {
+    var d = read - sched;
+    var pct = total > 0 ? Math.round(read / total * 100) : 0;
+    var lbl = d < 0 ? Math.abs(d).toLocaleString() + '節 遅れ' : (d > 0 ? '+' + d.toLocaleString() + '節 先行' : '予定通り');
+    var color = d < 0 ? 'var(--warn)' : (d > 0 ? 'var(--ot)' : 'var(--muted)');
+    return { total: total, read: read, pct: pct, lbl: lbl, color: color };
+  }
+  function getStats(schedCompleted) {
+    var ntT = 0, ntR = 0, ntS = 0, otT = 0, otR = 0, otS = 0;
+    state.plan.forEach(function (d) {
+      var due = d.day <= schedCompleted;
+      if (d.nt) {
+        var nv = passageVerses(d.nt);
+        ntT += nv; ntR += readVerses(d.nt, (state.progress[d.day] || {}).NT);
+        if (due) ntS += nv;
+      }
+      if (d.ot) {
+        var ov = passageVerses(d.ot);
+        otT += ov; otR += readVerses(d.ot, (state.progress[d.day] || {}).OT);
+        if (due) otS += ov;
+      }
+    });
+    return {
+      all: makePace(ntT + otT, ntR + otR, ntS + otS),
+      nt: makePace(ntT, ntR, ntS),
+      ot: makePace(otT, otR, otS)
+    };
+  }
+  function fmtNum(n) { return Number(n || 0).toLocaleString(); }
+
+  function renderCard(item, side, schedDay, kicker, isCont) {
+    var passage = side === 'NT' ? item.nt : item.ot;
+    var rec = (state.progress[item.day] || {})[side];
+    var status = getStatus(rec, passage);
+    var bm = status === 'partial' ? rec.stoppedAt : null;
+    var isNT = side === 'NT';
+    var url = dramaUrl(passage, bm);
+    var key = (isCont ? 'c-' : 't-') + side + '-' + item.day;
+    var pickerOpen = !!openPicker[key];
+    var noteOpen = !!openNote[key];
+    var opts = parseSpan(passage);
+    var ov = computeOverlap(passage);
+    var showOv = ov.has && status !== 'done';
+
+    var html = '<article class="card' + (showOv ? ' teal-card' : (isCont && bm ? ' warn-border' : '')) + '">';
+    html += '<div class="card-top"><div class="meta"><strong style="color:' + (isNT ? 'var(--nt)' : 'var(--ot)') + '">' + (isNT ? '新約聖書' : '旧約聖書') + '</strong> · <span class="mono">' + item.day + '日目</span> · ' + fmtDate(addDays(state.startDate, item.day - 1)) + '</div>';
+    if (!isCont) {
+      html += '<div class="step-btns"><button class="icon-btn" data-step="' + side + ':-1"' + (item.day <= 1 ? ' disabled' : '') + '>‹</button><button class="icon-btn" data-step="' + side + ':1"' + (item.day >= state.plan.length ? ' disabled' : '') + '>›</button></div>';
+    }
+    html += '</div>';
+
+    html += '<div class="passage-row"><div style="min-width:0;flex:1"><div class="meta">' + esc(kicker) + (status === 'done' ? ' · 読了' : (bm ? ' · 前回 ' + esc(bm.label) : '')) + (showOv && ov.latest ? ' · <span style="color:var(--teal);font-weight:600">' + fmtMd(ov.latest) + 'に' + (ov.full ? '読了済み' : '一部読了済み') + '</span>' : '') + '</div>';
+    if (bm) {
+      html += '<h3 class="passage-title serif"><span style="font-size:13px;color:var(--warn);font-family:inherit;margin-right:6px">続きから</span>' + esc(bm.nextLabel) + '</h3>';
+      html += '<div class="meta" style="margin-top:4px">本来の範囲：' + esc(passage) + '</div>';
+    } else {
+      html += '<h3 class="passage-title serif' + (status === 'done' ? ' done' : '') + '">' + esc(passage) + '</h3>';
+    }
+    if (showOv) {
+      html += '<div class="overlap-box" style="margin-top:8px">';
+      ov.entries.forEach(function (m) {
+        html += '<div><strong>' + fmtMd(m.entry.readDate) + '</strong>に <strong>' + esc(m.label) + '</strong> を読了済み（通読表外）</div>';
+      });
+      html += '<div style="font-size:11px;opacity:.9">' + (ov.full ? '改めて読んでチェックすることも、先の箇所へ進むこともできます。' : '未読の残り：<strong>' + esc(ov.rem || '') + '</strong>') + '</div></div>';
+    }
+    if (url) {
+      var btCur = bmAudioTarget(bm);
+      html += '<a class="audio-link" href="' + url + '" target="_blank" rel="noopener noreferrer">▶ ' + (btCur ? '聴くドラマ聖書（' + esc(btCur.rawBook) + btCur.chapter + '章から）' : '聴くドラマ聖書で開く') + '</a>';
+    }
+    var ahead = status === 'done' ? findAheadUnread(side, item.day) : null;
+    if (ahead) {
+      html += '<div style="margin-top:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--warn);background:var(--warn-soft);font-size:12px">';
+      html += '<div style="color:var(--warn);font-weight:600">' + (ahead.isPartial ? '先読みの続き（' + ahead.day + '日目）' : '次の未読箇所（' + ahead.day + '日目）') + (ahead.stoppedLabel ? ' <span style="font-weight:400">前回 ' + esc(ahead.stoppedLabel) + '</span>' : '') + '</div>';
+      html += '<div class="serif" style="font-size:16px;font-weight:600;margin:3px 0 6px">' + esc(ahead.nextLabel) + '</div>';
+      html += '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">';
+      if (ahead.audioUrl) html += '<a class="audio-link" style="margin-top:0" href="' + ahead.audioUrl + '" target="_blank" rel="noopener noreferrer">▶ 聴くドラマ聖書（' + esc(ahead.audioLabel) + '）</a>';
+      html += '<button class="link-btn" style="color:var(--warn);font-weight:600" data-jumpday="' + side + ':' + ahead.day + '">' + ahead.day + '日目を開く</button></div></div>';
+    }
+    html += '</div><button class="check-big ' + (isNT ? 'nt' : 'ot') + ' ' + status + (showOv && status === 'unread' ? ' teal' : '') + '" data-toggle="' + item.day + ':' + side + (isCont ? ':cont' : '') + '">' + (status === 'done' ? '✓' : (bm ? bm.verse : '✓')) + '</button></div>';
+
+    if (rec && rec.note && !noteOpen) html += '<div class="note-box">' + esc(rec.note) + '</div>';
+
+    if (pickerOpen && opts.length) {
+      var curCode = (bm ? (bm.code || bm.bookCode) : opts[0].code);
+      var curCh = (bm ? bm.chapter : opts[0].chapter);
+      var curRaw = (bm ? bm.rawBook : opts[0].rawBook);
+      var dr = pickerDraft[key] || { code: curCode, chapter: curCh, rawBook: curRaw, verse: (bm ? bm.verse : Math.max(opts[0].startV || 1, Math.floor(((opts[0].startV || 1) + (opts[0].endV || chVerses(curCode, curCh))) / 2))) };
+      var inCur = opts.some(function (o) { return o.code === dr.code && o.chapter === dr.chapter; });
+      var planHit = !inCur ? findPlanDayForCh(side, dr.code, dr.chapter) : null;
+      var effOpt = inCur ? opts.find(function (o) { return o.code === dr.code && o.chapter === dr.chapter; }) : (planHit ? planHit.opt : { code: dr.code, rawBook: dr.rawBook, chapter: dr.chapter, startV: 1, endV: null });
+      var effMax = effOpt.endV ? Math.min(chVerses(effOpt.code, effOpt.chapter), effOpt.endV) : chVerses(effOpt.code, effOpt.chapter);
+      var effMin = effOpt.startV || 1;
+      var safeV = Math.max(effMin, Math.min(effMax, dr.verse || effMin));
+      var atFirst = dr.code === opts[0].code && dr.chapter === opts[0].chapter;
+      var hasNext = !!nextBibleCh(dr.code, dr.chapter);
+      html += '<div class="picker"><div style="display:flex;justify-content:space-between"><strong>何節まで読みましたか？</strong><span class="meta mono">' + (effOpt.endV ? effMin + '〜' + effMax + '節' : '全' + effMax + '節') + '</span></div>';
+      html += '<div class="chap-nav"><button class="link-btn" data-pstep="' + key + ':' + item.day + ':' + side + ':-1"' + (atFirst ? ' disabled style="opacity:.35"' : '') + '>‹ 前の章</button>';
+      html += '<div style="text-align:center"><strong>' + esc(dr.rawBook) + ' ' + dr.chapter + '章</strong>' + (planHit && planHit.day.day > item.day ? '<div class="meta" style="font-size:10px;color:' + (isNT ? 'var(--nt)' : 'var(--ot)') + '">' + planHit.day.day + '日目の予定（' + esc(planHit.passage) + '）</div>' : (!inCur && !planHit ? '<div class="meta" style="font-size:10px;color:var(--warn)">対象外の章</div>' : '')) + '</div>';
+      html += '<button class="link-btn" style="font-weight:600;color:' + (isNT ? 'var(--nt)' : 'var(--ot)') + '" data-pstep="' + key + ':' + item.day + ':' + side + ':1"' + (!hasNext ? ' disabled style="opacity:.35"' : '') + '>次の章 ›</button></div>';
+      html += '<div class="picker-row"><input type="number" min="' + effMin + '" max="' + effMax + '" id="pverse-' + key + '" style="width:76px;text-align:center" value="' + safeV + '" /><span>節まで</span>';
+      html += '<button class="btn" data-pend="' + key + ':' + effMax + '">最後まで(' + effMax + ')</button>';
+      html += '<button class="btn primary" data-psave="' + key + ':' + item.day + ':' + side + '"' + (!inCur && !planHit ? ' disabled' : '') + '>この節まで記録</button>';
+      if (bm) html += '<button class="link-btn" style="color:var(--danger)" data-pclear="' + item.day + ':' + side + '">解除</button>';
+      html += '</div></div>';
+    }
+
+    if (noteOpen) {
+      html += '<div><textarea rows="2" id="note-' + key + '" placeholder="気づき・メモ">' + esc(rec && rec.note ? rec.note : '') + '</textarea>';
+      html += '<div style="text-align:right;margin-top:6px"><button class="btn primary" data-savenote="' + key + ':' + item.day + ':' + side + '">保存</button></div></div>';
+    }
+
+    html += '<div class="card-foot"><div style="display:flex;flex-wrap:wrap;gap:14px">';
+    if (status !== 'done') html += '<button class="link-btn" style="' + (bm || pickerOpen ? 'color:var(--warn);font-weight:600' : '') + '" data-openpicker="' + key + '">' + (bm ? '節を変更・次の章へ' : '◯節まで記録') + '</button>';
+    html += '<button class="link-btn" data-opennote="' + key + '">' + (rec && rec.note ? 'メモ編集' : 'メモ') + '</button></div>';
+    if (isCont && status === 'done' && pinnedCont[side] === item.day) html += '<button class="link-btn" data-dismisscont="' + side + '">この表示を閉じる</button>';
+    if (!isCont && item.day !== schedDay) html += '<button class="link-btn" data-jumpsched="' + side + '">今日の予定へ</button>';
+    html += '</div></article>';
+    return html;
+  }
+
+  function renderExtraSection() {
+    var ex = state.extraReadings || [];
+    var html = '<section class="extra-card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">';
+    html += '<div><h2 style="color:var(--teal);margin:0">通読表以外の読書記録' + (ex.length ? ' <span class="meta mono">(' + ex.length + '件)</span>' : '') + '</h2>';
+    html += '<div class="meta">書巻名と「◯章◯節〜◯章◯節」を自由に記録し、通読表に適用できます。</div></div>';
+    html += '<button class="btn" id="toggleExtraBtn">' + (extraFormOpen ? '閉じる' : '＋ 通読表外の箇所を記録') + '</button></div>';
+    if (extraFormOpen) {
+      var curB = findBook(extraDraft.code);
+      var maxCh = (verseCounts[curB.code] || []).length || 1;
+      var sCh = Math.max(1, Math.min(maxCh, extraDraft.sCh || 1));
+      var eCh = Math.max(sCh, Math.min(maxCh, extraDraft.eCh || sCh));
+      var sMaxV = chVerses(curB.code, sCh), eMaxV = chVerses(curB.code, eCh);
+      var sV = Math.max(1, Math.min(sMaxV, extraDraft.sV || 1));
+      var eV = sCh === eCh ? Math.max(sV, Math.min(eMaxV, extraDraft.eV || eMaxV)) : Math.max(1, Math.min(eMaxV, extraDraft.eV || eMaxV));
+      html += '<div class="extra-form"><div class="extra-row">';
+      html += '<div><div class="meta">書巻名</div><select id="exBook">' + bookCatalog.map(function (b) { return '<option value="' + b.code + '"' + (b.code === curB.code ? ' selected' : '') + '>' + esc(b.name) + '</option>'; }).join('') + '</select></div>';
+      html += '<div><div class="meta">開始</div><input type="number" id="exSCh" min="1" max="' + maxCh + '" value="' + sCh + '" style="width:62px" /> 章 <input type="number" id="exSV" min="1" max="' + sMaxV + '" value="' + sV + '" style="width:62px" /> 節</div>';
+      html += '<span>〜</span>';
+      html += '<div><div class="meta">終了</div><input type="number" id="exECh" min="' + sCh + '" max="' + maxCh + '" value="' + eCh + '" style="width:62px" /> 章 <input type="number" id="exEV" min="1" max="' + eMaxV + '" value="' + eV + '" style="width:62px" /> 節</div>';
+      html += '<div><div class="meta">読んだ日</div><input type="date" id="exDate" value="' + esc(extraDraft.readDate) + '" /></div></div>';
+      html += '<div><input type="text" id="exNote" placeholder="メモ（任意）" value="' + esc(extraDraft.note || '') + '" /></div>';
+      html += '<label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer;background:var(--teal-soft);border:1px solid var(--teal-border);padding:10px;border-radius:8px"><input type="checkbox" id="exApply"' + (extraDraft.apply ? ' checked' : '') + ' /><div><strong style="color:var(--teal)">通読表に適用</strong><div class="meta">チェックすると、該当箇所を通読表で読む日に「何月何日に読了済み」と色を変えて表示します。</div></div></label>';
+      html += '<div style="text-align:right"><button class="btn primary" id="exSaveBtn">記録を保存</button></div></div>';
+    }
+    if (ex.length) {
+      html += '<ul class="extra-list">';
+      ex.slice().sort(function (a, b) { return b.readDate.localeCompare(a.readDate); }).forEach(function (e) {
+        html += '<li><label style="display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0;flex:1"><input type="checkbox" data-exapply="' + esc(e.id) + '"' + (e.applyToPlan ? ' checked' : '') + ' />';
+        html += '<div style="min-width:0"><strong>' + esc(e.label) + '</strong> <span class="meta mono">' + fmtMd(e.readDate) + '</span>' + (e.applyToPlan ? ' <span style="font-size:11px;color:var(--teal)">適用中</span>' : '') + (e.note ? '<div class="meta">' + esc(e.note) + '</div>' : '') + '</div></label>';
+        html += '<button class="link-btn" style="color:var(--danger)" data-exdel="' + esc(e.id) + '">削除</button></li>';
+      });
+      html += '</ul>';
+    }
+    html += '</section>';
+    return html;
+  }
+
+  function renderToday(root) {
+    var sched = scheduledInfo();
+    var schedCompleted = sched.raw < 1 ? 0 : sched.clamped;
+    var st = getStats(schedCompleted);
+    var contNT = sched.raw >= 1 ? (pinnedCont.NT != null && pinnedCont.NT < sched.clamped ? findDay(pinnedCont.NT) : firstUnreadBefore('NT', sched.clamped)) : null;
+    var contOT = sched.raw >= 1 ? (pinnedCont.OT != null && pinnedCont.OT < sched.clamped ? findDay(pinnedCont.OT) : firstUnreadBefore('OT', sched.clamped)) : null;
+    var ntItem = findDay(viewDay.NT != null ? viewDay.NT : sched.clamped);
+    var otItem = findDay(viewDay.OT != null ? viewDay.OT : sched.clamped);
+
+    var html = '<section class="hero"><div><div class="meta">' + fmtDate(todayStr(), true) + ' · ' + (sched.raw < 1 ? '開始予定：' + fmtDate(state.startDate, true) + '（あと' + (1 - sched.raw) + '日）' : '計画上の今日：' + sched.clamped + '日目 / ' + state.plan.length + '日') + '</div>';
+    html += '<h1 class="serif">今日の聖書通読</h1></div>';
+    html += '<div class="stats"><div><div class="stat-row"><span>全体</span><strong class="mono">' + st.all.pct + '%</strong></div><div class="bar"><span style="width:' + st.all.pct + '%;background:var(--text)"></span></div><div class="meta mono" style="font-size:10px;margin-top:4px"><span style="color:' + st.all.color + ';font-weight:600">' + st.all.lbl + '</span><br>' + fmtNum(st.all.read) + '/' + fmtNum(st.all.total) + '節</div></div>';
+    html += '<div><div class="stat-row"><span style="color:var(--nt)">新約</span><strong class="mono">' + st.nt.pct + '%</strong></div><div class="bar"><span style="width:' + st.nt.pct + '%;background:var(--nt)"></span></div><div class="meta mono" style="font-size:10px;margin-top:4px"><span style="color:' + st.nt.color + ';font-weight:600">' + st.nt.lbl + '</span><br>' + fmtNum(st.nt.read) + '/' + fmtNum(st.nt.total) + '節</div></div>';
+    html += '<div><div class="stat-row"><span style="color:var(--ot)">旧約</span><strong class="mono">' + st.ot.pct + '%</strong></div><div class="bar"><span style="width:' + st.ot.pct + '%;background:var(--ot)"></span></div><div class="meta mono" style="font-size:10px;margin-top:4px"><span style="color:' + st.ot.color + ';font-weight:600">' + st.ot.lbl + '</span><br>' + fmtNum(st.ot.read) + '/' + fmtNum(st.ot.total) + '節</div></div></div></section>';
+
+    if (contNT || contOT) {
+      html += '<section class="section"><h2 style="color:var(--warn)">昨日までのまだ読んでいない続き（読み始める箇所）</h2><div class="grid-2">';
+      if (contNT) {
+        var ntDoneC = getStatus((state.progress[contNT.day] || {}).NT, contNT.nt) === 'done';
+        html += renderCard(contNT, 'NT', sched.clamped, ntDoneC ? contNT.day + '日目（読了）' : contNT.day + '日目の残り', true);
+      }
+      if (contOT) {
+        var otDoneC = getStatus((state.progress[contOT.day] || {}).OT, contOT.ot) === 'done';
+        html += renderCard(contOT, 'OT', sched.clamped, otDoneC ? contOT.day + '日目（読了）' : contOT.day + '日目の残り', true);
+      }
+      html += '</div></section>';
+    }
+
+    html += '<section class="section"><h2>' + (sched.raw < 1 ? '1日目の予定（開始日：' + fmtDate(state.startDate, true) + '）' : '今日の本来の予定（' + sched.clamped + '日目）') + '</h2><div class="grid-2">';
+    html += renderCard(ntItem, 'NT', sched.clamped, ntItem.day === sched.clamped ? '本日の予定' : (ntItem.day > sched.clamped ? (ntItem.day - sched.clamped) + '日先の箇所' : (sched.clamped - ntItem.day) + '日前の箇所'), false);
+    html += renderCard(otItem, 'OT', sched.clamped, otItem.day === sched.clamped ? '本日の予定' : (otItem.day > sched.clamped ? (otItem.day - sched.clamped) + '日先の箇所' : (sched.clamped - otItem.day) + '日前の箇所'), false);
+    html += '</div></section>';
+    html += renderExtraSection();
+    root.innerHTML = html;
+  }
+
+  function renderPlan(root) {
+    var sched = scheduledInfo();
+    var q = search.trim().toLowerCase();
+    var rows = state.plan.filter(function (d) {
+      var ntR = (state.progress[d.day] || {}).NT, otR = (state.progress[d.day] || {}).OT;
+      var ntS = getStatus(ntR, d.nt), otS = getStatus(otR, d.ot);
+      if (filter === 'unread' && ntS === 'done' && otS === 'done') return false;
+      if (filter === 'partial' && ntS !== 'partial' && otS !== 'partial') return false;
+      if (filter === 'done' && !(ntS === 'done' && otS === 'done')) return false;
+      if (q) return (d.day + '日目 ' + d.nt + ' ' + d.ot).toLowerCase().indexOf(q) >= 0;
+      return true;
+    });
+    var html = '<div class="toolbar"><div class="seg">';
+    [['all', 'すべて'], ['unread', '未読あり'], ['partial', '一部読了'], ['done', '完了']].forEach(function (f) {
+      html += '<button class="' + (filter === f[0] ? 'active' : '') + '" data-filter="' + f[0] + '">' + f[1] + '</button>';
+    });
+    html += '</div><input type="text" id="searchInput" style="max-width:240px" placeholder="書名・日数で検索" value="' + esc(search) + '" /></div>';
+    html += '<div class="table-wrap"><div class="row head"><div>日数 / 予定日</div><div style="color:var(--nt)">新約聖書</div><div style="color:var(--ot)">旧約聖書</div><div style="text-align:right">両方</div></div>';
+    rows.forEach(function (d) {
+      var isToday = sched.raw >= 1 && d.day === sched.clamped;
+      html += '<div class="row' + (isToday ? ' today' : '') + '"><div><div class="mono" style="font-size:13px;font-weight:600">' + d.day + '日目' + (isToday ? ' <span style="color:var(--nt);font-size:11px">今日</span>' : '') + '</div><div class="meta mono">' + fmtDate(addDays(state.startDate, d.day - 1)) + '</div></div>';
+      ['NT', 'OT'].forEach(function (side) {
+        var p = side === 'NT' ? d.nt : d.ot;
+        var r = (state.progress[d.day] || {})[side];
+        var st = getStatus(r, p);
+        var bm = st === 'partial' ? r.stoppedAt : null;
+        var ov = computeOverlap(p);
+        var showOv = ov.has && st !== 'done';
+        var url = dramaUrl(p, bm);
+        html += '<div' + (showOv ? ' class="cell-teal"' : '') + '><div class="cell"><button class="chk-sm ' + (side === 'NT' ? 'nt' : 'ot') + ' ' + st + '" data-toggle="' + d.day + ':' + side + '">' + (st === 'done' ? '✓' : (bm ? bm.verse : '')) + '</button>';
+        html += '<div style="min-width:0;flex:1"><div class="cell-txt' + (st === 'done' ? ' done' : '') + '">' + esc(p) + '</div>' + (bm ? '<div class="meta" style="color:var(--warn)">続き: ' + esc(bm.nextLabel) + '</div>' : (showOv && ov.latest ? '<div class="meta" style="color:var(--teal)">' + fmtMd(ov.latest) + (ov.full ? 'に読了済み（表外）' : ' 一部読了' + (ov.rem ? '・残り ' + esc(ov.rem) : '')) + '</div>' : '')) + '</div>';
+        if (url) html += '<a href="' + url + '" target="_blank" rel="noopener noreferrer" title="聴くドラマ聖書で開く" style="font-size:13px;color:var(--muted);padding:4px">▶</a>';
+        html += '</div></div>';
+      });
+      var both = getStatus((state.progress[d.day] || {}).NT, d.nt) === 'done' && getStatus((state.progress[d.day] || {}).OT, d.ot) === 'done';
+      html += '<div style="text-align:right"><button class="btn" style="min-height:30px;padding:2px 8px;font-size:11px" data-both="' + d.day + '">' + (both ? '戻す' : '両方') + '</button></div></div>';
+    });
+    html += '</div>';
+    root.innerHTML = html;
+    var si = document.getElementById('searchInput');
+    if (si) si.oninput = function () { search = si.value; renderPlan(root); var ns = document.getElementById('searchInput'); if (ns) { ns.focus(); ns.setSelectionRange(search.length, search.length); } };
+  }
+
+  function renderSettings(root) {
+    var html = '<h1 class="serif">設定・データ管理</h1><p class="meta">記録はこのブラウザ内に自動保存されます。基本は2027年1月1日開始ですが、お好きな日付に変更できます。</p>';
+    html += '<div class="setting-block"><h2>1日目の日付（開始日）</h2><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">';
+    html += '<input type="date" id="startDateInput" style="max-width:200px" value="' + esc(state.startDate) + '" />';
+    html += '<button class="btn' + (state.startDate !== '2027-01-01' ? ' primary' : '') + '" id="janNextBtn">2027年1月1日（基本）</button>';
+    html += '<button class="btn" id="janCurBtn">2026年1月1日</button>';
+    html += '<button class="btn" id="setTodayBtn">今日を開始日にする</button></div>';
+    html += '<p class="meta" style="margin-top:8px">現在の設定：1日目 = ' + fmtDate(state.startDate, true) + '</p></div>';
+    html += '<div class="setting-block"><h2>バックアップ</h2><p class="meta" style="margin-bottom:10px">Googleサイトの埋め込み枠内やシークレットモードではリロード時に保存領域が消去されることがあります。</p><div style="display:flex;flex-wrap:wrap;gap:10px">';
+    html += '<button class="btn primary" id="exportBtn">バックアップ書き出し (JSON)</button>';
+    html += '<label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">バックアップ読み込み<input type="file" id="importFile" accept=".json" style="display:none" /></label></div></div>';
+    html += '<div class="setting-block"><h2>記録のリセット・初期化</h2>';
+    html += '<p class="meta" style="margin-bottom:10px">「チェック記録だけ消去」は現在の開始日（' + fmtDate(state.startDate, true) + '）を保ったまま記録を消します。開始日も含めて初期状態に戻す場合は「すべて初期化」を押してください。</p>';
+    html += '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">';
+    html += '<button class="btn danger" id="resetBtn">チェック記録だけ消去</button>';
+    if (confirmFullReset) {
+      html += '<button class="btn danger" id="fullResetConfirmBtn" style="background:var(--danger);color:#fff;border-color:var(--danger)">本当に2027年1月1日開始に初期化</button>';
+      html += '<button class="btn" id="fullResetCancelBtn">キャンセル</button>';
+    } else {
+      html += '<button class="btn danger" id="fullResetBtn">すべて初期化（2027年1月1日開始に戻す）</button>';
+    }
+    html += '</div></div>';
+    root.innerHTML = html;
+    document.getElementById('startDateInput').onchange = function (e) { if (e.target.value) { state.startDate = e.target.value; save(); showToast('開始日を ' + fmtDate(e.target.value, true) + ' に保存しました'); render(); } };
+    document.getElementById('janNextBtn').onclick = function () { state.startDate = '2027-01-01'; save(); showToast('2027年1月1日を開始日にしました'); render(); };
+    document.getElementById('janCurBtn').onclick = function () { state.startDate = '2026-01-01'; save(); showToast('2026年1月1日を開始日にしました'); render(); };
+    document.getElementById('setTodayBtn').onclick = function () { state.startDate = todayStr(); save(); showToast('今日を開始日にしました'); render(); };
+    document.getElementById('exportBtn').onclick = exportBackupFile;
+    document.getElementById('importFile').onchange = function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var p = JSON.parse(fr.result);
+          if (p && typeof p === 'object') {
+            if (Array.isArray(p.plan) && p.plan.length) state.plan = p.plan;
+            if (p.progress && typeof p.progress === 'object') state.progress = p.progress;
+            if (Array.isArray(p.extraReadings)) state.extraReadings = p.extraReadings;
+            var sd = p.startDate || (p.settings && p.settings.startDate);
+            if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd)) state.startDate = sd;
+            var pn = p.planName || (p.settings && p.settings.planName);
+            if (pn) state.planName = pn;
+            save(); showToast('バックアップを復元しました'); render();
+          }
+        }
+        catch (err) { showToast('読み込みに失敗しました'); }
+      };
+      fr.readAsText(f);
+    };
+    document.getElementById('resetBtn').onclick = function () { var prev = cloneProgress(); state.progress = {}; save(); showToast('チェック記録を消去しました（開始日は保持）', prev); render(); };
+    var frb = document.getElementById('fullResetBtn');
+    if (frb) frb.onclick = function () { confirmFullReset = true; render(); };
+    var frc = document.getElementById('fullResetCancelBtn');
+    if (frc) frc.onclick = function () { confirmFullReset = false; render(); };
+    var frok = document.getElementById('fullResetConfirmBtn');
+    if (frok) frok.onclick = function () {
+      confirmFullReset = false;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = {
+        plan: Array.isArray(initial.plan) && initial.plan.length ? initial.plan.slice() : state.plan,
+        progress: {},
+        extraReadings: [],
+        startDate: defaultJan1(),
+        planName: initial.planName || '聖書通読表'
+      };
+      viewDay = { NT: null, OT: null };
+      pinnedCont = { NT: null, OT: null };
+      openPicker = {};
+      openNote = {};
+      pickerDraft = {};
+      save();
+      showToast('2027年1月1日スタートの初期状態に戻しました');
+      render();
+    };
+  }
+
+  function render() {
+    document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === tab); });
+    var root = document.getElementById('app');
+    if (tab === 'today') renderToday(root);
+    else if (tab === 'plan') renderPlan(root);
+    else renderSettings(root);
+
+    root.querySelectorAll('[data-toggle]').forEach(function (el) {
+      el.onclick = function () {
+        var parts = el.dataset.toggle.split(':');
+        var day = +parts[0], side = parts[1], isContBtn = parts[2] === 'cont';
+        if (isContBtn) pinnedCont[side] = day;
+        var item = findDay(day);
+        var p = side === 'NT' ? item.nt : item.ot;
+        var prev = cloneProgress();
+        var rec = (state.progress[day] || {})[side];
+        var will = getStatus(rec, p) !== 'done';
+        if (!state.progress[day]) state.progress[day] = {};
+        state.progress[day][side] = { done: will, stoppedAt: undefined, completedDate: will ? todayStr() : undefined, note: rec ? rec.note : undefined, updatedAt: new Date().toISOString() };
+        save();
+        showToast(will ? p + ' を読了にしました' : p + ' を未読に戻しました', prev);
+        render();
+      };
+    });
+    root.querySelectorAll('[data-step]').forEach(function (el) {
+      el.onclick = function () {
+        var parts = el.dataset.step.split(':');
+        var side = parts[0], delta = +parts[1];
+        var cur = viewDay[side] != null ? viewDay[side] : scheduledInfo().clamped;
+        viewDay[side] = Math.max(1, Math.min(state.plan.length, cur + delta));
+        render();
+      };
+    });
+    root.querySelectorAll('[data-jumpsched]').forEach(function (el) { el.onclick = function () { viewDay[el.dataset.jumpsched] = scheduledInfo().clamped; render(); }; });
+    root.querySelectorAll('[data-jumpday]').forEach(function (el) { el.onclick = function () { var p = el.dataset.jumpday.split(':'); viewDay[p[0]] = +p[1]; render(); }; });
+    root.querySelectorAll('[data-dismisscont]').forEach(function (el) { el.onclick = function () { pinnedCont[el.dataset.dismisscont] = null; render(); }; });
+    root.querySelectorAll('[data-openpicker]').forEach(function (el) { el.onclick = function () { var k = el.dataset.openpicker; openPicker[k] = !openPicker[k]; openNote[k] = false; render(); }; });
+    root.querySelectorAll('[data-opennote]').forEach(function (el) { el.onclick = function () { var k = el.dataset.opennote; openNote[k] = !openNote[k]; openPicker[k] = false; render(); }; });
+    root.querySelectorAll('[data-pstep]').forEach(function (el) {
+      el.onclick = function () {
+        var parts = el.dataset.pstep.split(':');
+        var key = parts[0], day = +parts[1], side = parts[2], delta = +parts[3];
+        var item = findDay(day);
+        var opts = parseSpan(side === 'NT' ? item.nt : item.ot);
+        var cur = pickerDraft[key] || { code: opts[0].code, chapter: opts[0].chapter, rawBook: opts[0].rawBook, verse: 10 };
+        var nxt = delta > 0 ? nextBibleCh(cur.code, cur.chapter) : prevBibleCh(cur.code, cur.chapter);
+        if (!nxt) return;
+        var hit = findPlanDayForCh(side, nxt.code, nxt.chapter);
+        var maxV = hit && hit.opt.endV ? Math.min(chVerses(nxt.code, nxt.chapter), hit.opt.endV) : chVerses(nxt.code, nxt.chapter);
+        var minV = hit ? (hit.opt.startV || 1) : 1;
+        pickerDraft[key] = { code: nxt.code, chapter: nxt.chapter, rawBook: hit ? hit.opt.rawBook : nxt.rawBook, verse: Math.max(minV, Math.floor((minV + maxV) / 2)) };
+        render();
+      };
+    });
+    root.querySelectorAll('[data-pend]').forEach(function (el) {
+      el.onclick = function () {
+        var parts = el.dataset.pend.split(':');
+        var key = parts[0], maxV = +parts[1];
+        var inp = document.getElementById('pverse-' + key);
+        if (inp) inp.value = String(maxV);
+      };
+    });
+    root.querySelectorAll('[data-psave]').forEach(function (el) {
+      el.onclick = function () {
+        var parts = el.dataset.psave.split(':');
+        var key = parts[0], day = +parts[1], side = parts[2];
+        var item = findDay(day);
+        var p = side === 'NT' ? item.nt : item.ot;
+        var opts = parseSpan(p);
+        var dr = pickerDraft[key] || { code: opts[0].code, chapter: opts[0].chapter, rawBook: opts[0].rawBook, verse: 1 };
+        var vInp = document.getElementById('pverse-' + key);
+        var verse = Math.max(1, parseInt(vInp ? vInp.value : '1', 10) || 1);
+        var prev = cloneProgress();
+        var inCurIdx = -1;
+        for (var i = 0; i < opts.length; i++) if (opts[i].code === dr.code && opts[i].chapter === dr.chapter) { inCurIdx = i; break; }
+        if (inCurIdx >= 0) {
+          var bm = buildBookmark(p, inCurIdx, verse);
+          var rec = (state.progress[day] || {})[side];
+          if (!state.progress[day]) state.progress[day] = {};
+          if (bm.nextLabel.indexOf('（完了）') >= 0) {
+            state.progress[day][side] = { done: true, stoppedAt: undefined, completedDate: todayStr(), note: rec ? rec.note : undefined, updatedAt: new Date().toISOString() };
+            showToast(p + ' を読了にしました', prev);
+          } else {
+            state.progress[day][side] = { done: false, stoppedAt: bm, note: rec ? rec.note : undefined, updatedAt: new Date().toISOString() };
+            showToast(bm.label + ' を記録しました（続き：' + bm.nextLabel + '）', prev);
+          }
+        } else {
+          var hit = findPlanDayForCh(side, dr.code, dr.chapter);
+          if (!hit) return;
+          var targetD = hit.day.day;
+          state.plan.forEach(function (d) {
+            if (d.day < day || d.day >= targetD) return;
+            var dp = side === 'NT' ? d.nt : d.ot;
+            if (!dp) return;
+            var ex = (state.progress[d.day] || {})[side];
+            if (!state.progress[d.day]) state.progress[d.day] = {};
+            state.progress[d.day][side] = { done: true, stoppedAt: undefined, completedDate: todayStr(), note: ex ? ex.note : undefined, updatedAt: new Date().toISOString() };
+          });
+          var fbm = buildBookmark(hit.passage, hit.optIdx, verse);
+          var exT = (state.progress[targetD] || {})[side];
+          if (!state.progress[targetD]) state.progress[targetD] = {};
+          if (fbm.nextLabel.indexOf('（完了）') >= 0) {
+            state.progress[targetD][side] = { done: true, stoppedAt: undefined, completedDate: todayStr(), note: exT ? exT.note : undefined, updatedAt: new Date().toISOString() };
+            showToast(day + '日目〜' + targetD + '日目を読了にしました', prev);
+          } else {
+            state.progress[targetD][side] = { done: false, stoppedAt: fbm, note: exT ? exT.note : undefined, updatedAt: new Date().toISOString() };
+            showToast(targetD + '日目 ' + fbm.label + ' を記録しました（続き：' + fbm.nextLabel + '）', prev);
+          }
+        }
+        if (key.indexOf('c-') === 0) pinnedCont[side] = day;
+        openPicker[key] = false;
+        save();
+        render();
+      };
+    });
+    var teb = document.getElementById('toggleExtraBtn');
+    if (teb) teb.onclick = function () { extraFormOpen = !extraFormOpen; render(); };
+    var exBook = document.getElementById('exBook');
+    if (exBook) exBook.onchange = function () {
+      var mv = chVerses(exBook.value, 1);
+      extraDraft.code = exBook.value; extraDraft.sCh = 1; extraDraft.sV = 1; extraDraft.eCh = 1; extraDraft.eV = mv; render();
+    };
+    var exSave = document.getElementById('exSaveBtn');
+    if (exSave) exSave.onclick = function () {
+      var b = findBook(document.getElementById('exBook').value);
+      var sCh = Math.max(1, parseInt(document.getElementById('exSCh').value, 10) || 1);
+      var eCh = Math.max(sCh, parseInt(document.getElementById('exECh').value, 10) || sCh);
+      var sV = Math.max(1, parseInt(document.getElementById('exSV').value, 10) || 1);
+      var eV = Math.max(1, parseInt(document.getElementById('exEV').value, 10) || chVerses(b.code, eCh));
+      var rd = document.getElementById('exDate').value || todayStr();
+      var nt = (document.getElementById('exNote').value || '').trim();
+      var ap = !!document.getElementById('exApply').checked;
+      var lbl = formatExtraLabel(b.name, b.code, sCh, sV, eCh, eV);
+      var prevEx = cloneExtras();
+      if (!state.extraReadings) state.extraReadings = [];
+      state.extraReadings.unshift({ id: 'ex-' + Date.now(), bookName: b.name, bookCode: b.code, startChapter: sCh, startVerse: sV, endChapter: eCh, endVerse: eV, readDate: rd, applyToPlan: ap, label: lbl, note: nt || undefined, createdAt: new Date().toISOString() });
+      extraFormOpen = false;
+      save();
+      showToast(lbl + ' を記録しました', cloneProgress(), prevEx);
+      render();
+    };
+    root.querySelectorAll('[data-exapply]').forEach(function (el) {
+      el.onchange = function () {
+        var id = el.dataset.exapply;
+        (state.extraReadings || []).forEach(function (e) { if (e.id === id) e.applyToPlan = !e.applyToPlan; });
+        save(); render();
+      };
+    });
+    root.querySelectorAll('[data-exdel]').forEach(function (el) {
+      el.onclick = function () {
+        var id = el.dataset.exdel, prevEx = cloneExtras();
+        state.extraReadings = (state.extraReadings || []).filter(function (e) { return e.id !== id; });
+        save(); showToast('記録を削除しました', cloneProgress(), prevEx); render();
+      };
+    });
+    root.querySelectorAll('[data-pclear]').forEach(function (el) {
+      el.onclick = function () {
+        var parts = el.dataset.pclear.split(':');
+        var day = +parts[0], side = parts[1];
+        if (state.progress[day] && state.progress[day][side]) {
+          state.progress[day][side].stoppedAt = undefined;
+          save();
+          showToast('途中記録を解除しました');
+          render();
+        }
+      };
+    });
+    root.querySelectorAll('[data-savenote]').forEach(function (el) {
+      el.onclick = function () {
+        var parts = el.dataset.savenote.split(':');
+        var key = parts[0], day = +parts[1], side = parts[2];
+        var ta = document.getElementById('note-' + key);
+        var rec = (state.progress[day] || {})[side] || {};
+        if (!state.progress[day]) state.progress[day] = {};
+        state.progress[day][side] = { done: !!rec.done, stoppedAt: rec.stoppedAt, completedDate: rec.completedDate, note: (ta ? ta.value.trim() : '') || undefined, updatedAt: new Date().toISOString() };
+        openNote[key] = false;
+        save();
+        showToast('メモを保存しました');
+        render();
+      };
+    });
+    root.querySelectorAll('[data-filter]').forEach(function (el) { el.onclick = function () { filter = el.dataset.filter; render(); }; });
+    root.querySelectorAll('[data-both]').forEach(function (el) {
+      el.onclick = function () {
+        var d = findDay(+el.dataset.both);
+        var prev = cloneProgress();
+        var bothDone = getStatus((state.progress[d.day] || {}).NT, d.nt) === 'done' && getStatus((state.progress[d.day] || {}).OT, d.ot) === 'done';
+        var will = !bothDone;
+        state.progress[d.day] = {
+          NT: { done: will, stoppedAt: undefined, completedDate: will ? todayStr() : undefined, updatedAt: new Date().toISOString() },
+          OT: { done: will, stoppedAt: undefined, completedDate: will ? todayStr() : undefined, updatedAt: new Date().toISOString() }
+        };
+        save();
+        showToast(will ? d.day + '日目を両方読了にしました' : d.day + '日目を未読に戻しました', prev);
+        render();
+      };
+    });
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; render(); }; });
+  document.getElementById('brandBtn').onclick = function () { tab = 'today'; render(); };
+  document.getElementById('themeBtn').onclick = function () { applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'); };
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('storage', function (e) {
+      if (e.key === STORAGE_KEY) { state = load(); render(); }
+    });
+    window.addEventListener('pagehide', function () { if (!storageBlocked) safeSet(STORAGE_KEY, JSON.stringify(state)); });
+  }
+  renderStorageWarn();
+  render();
+})();
+</script>
+</body>
+</html>
