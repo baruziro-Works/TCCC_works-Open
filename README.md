@@ -4,6 +4,8 @@
 pdf.html
 https://baruziro-works.github.io/TCCC_works-Open/pdf.html
 
+brp.html　聖書通読記録
+https://baruziro-works.github.io/TCCC_works-Open/brp.html
 
 cs読み聞かせ.html
 https://baruziro-works.github.io/TCCC_works-Open/cs読み聞かせ.html
